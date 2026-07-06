@@ -8,6 +8,7 @@ import { useCart } from "@/lib/cart";
 
 const LINKS = [
   { href: "/shop", label: "SHOP" },
+  { href: "/build", label: "BUILD" },
   { href: "/lookbook", label: "LOOKBOOK" },
   { href: "/about", label: "TRANSMISSION" },
 ];

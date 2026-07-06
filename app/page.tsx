@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { ProductCard } from "@/components/ProductCard";
+import { BuildPreview } from "@/components/BuildPreview";
 import { CATEGORIES, featured } from "@/lib/products";
 
 export default function HomePage() {
@@ -84,6 +85,42 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Build your own — the studio */}
+      <section className="border-t border-smoke/40">
+        <div className="mx-auto grid max-w-[1400px] items-center gap-10 px-5 py-24 md:grid-cols-2 md:px-8">
+          <div className="order-2 md:order-1">
+            <p className="font-mono text-[11px] tracking-brand text-acid">THE STUDIO</p>
+            <h2 className="mt-2 font-display text-4xl font-bold text-bone md:text-6xl">
+              BUILD YOUR OWN
+            </h2>
+            <p className="mt-4 max-w-[46ch] font-mono text-xs leading-relaxed text-fog">
+              Pick a garment. Drop a piece of curated art. Move it until it&rsquo;s
+              yours. A one-off, assembled by you and screened by us — no two
+              signals alike. No uploads, no noise; just the archive and your hand.
+            </p>
+            <Link
+              href="/build"
+              className="mt-8 inline-block bg-bone px-8 py-4 font-mono text-xs font-semibold tracking-widest text-pitch transition-colors hover:bg-ultra"
+            >
+              ENTER THE STUDIO ▸
+            </Link>
+          </div>
+          <div className="order-1 mx-auto w-full max-w-[320px] border border-smoke/40 bg-gradient-to-b from-ash/60 to-pitch p-6 md:order-2">
+            <BuildPreview
+              garmentId="blank-tee"
+              colorway="#0a0a0b"
+              artId="sigil"
+              artColor="#a855f7"
+              x={0.5}
+              y={0.45}
+              scale={0.7}
+              rotation={0}
+              className="w-full"
+            />
           </div>
         </div>
       </section>

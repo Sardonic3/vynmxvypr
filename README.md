@@ -28,15 +28,46 @@ app/
   page.tsx              # homepage (hero, featured drop, categories, manifesto teaser)
   shop/page.tsx         # catalog grid + category filter (?c=tops|outerwear|headwear|accessories)
   shop/[slug]/page.tsx  # product detail (gallery, sizes, add-to-cart, related)
+  build/page.tsx        # BUILD studio — the custom "build your own" experience
   cart/page.tsx         # cart + simulated checkout
   about/page.tsx        # brand manifesto / "The Transmission"
   lookbook/page.tsx     # editorial grid
 components/             # Nav, Footer, Hero, ProductCard, ProductTile, CartDrawer, GlitchText, Cursor, ...
+  builder/Builder.tsx  # the studio customizer (garment/art/color/size/placement)
+  GarmentSilhouette.tsx# blank garment bases as inline SVG (no image assets)
+  ArtGraphic.tsx       # renders a preset art piece by id, recolored
+  BuildPreview.tsx     # garment + placed art — shared by studio and cart
 lib/
   products.ts          # typed placeholder catalog (mirrors a real Stripe/Shopify shape)
-  cart.tsx             # cart context + localStorage persistence
+  garments.ts          # blank customizable base garments + print zones + pricing
+  artPresets.tsx       # curated preset art/graffiti registry (referenced by id)
+  cart.tsx             # cart context + localStorage (catalog items AND custom builds)
   checkout.ts          # checkout seam — swap the mock for Stripe/Shopify later
 ```
+
+## Build your own (the studio)
+
+`/build` is a **curated** customizer, not open-ended design. A customer picks a
+blank garment (`lib/garments.ts`), chooses body color and size, drops a piece of
+**preset** art from the registry (`lib/artPresets.tsx`), and moves / resizes /
+rotates / recolors it inside the garment's print zone. The result is added to the
+cart as a one-off "custom build" line (`CustomBuild` in `lib/cart.tsx`) that
+prices and checks out alongside catalog items.
+
+By design there are **no image uploads** — everything is drawn from the archive.
+Each art piece is inline SVG referenced by a string `id`, so a build serializes
+cleanly to `localStorage`/cart and re-renders from the registry.
+
+**Extending it later:**
+
+- **More art / garments:** add entries to `lib/artPresets.tsx` or `lib/garments.ts` —
+  the studio and cart pick them up automatically.
+- **AI-generated art (future):** the art registry is the seam. A "describe what
+  you want and we generate it" layer would produce art and register it beside the
+  fixed presets (this needs a backend/image API, so it moves the project off the
+  static-only host — see *Deploy* below).
+- **Real print-on-demand:** replace `lib/garments.ts` with a live blanks catalog;
+  send the `CustomBuild` payload to your fulfilment provider at checkout.
 
 ## Deploy (static)
 

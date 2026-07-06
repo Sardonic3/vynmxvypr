@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { ProductTile } from "./ProductTile";
+import { BuildPreview } from "./BuildPreview";
 
 export function CartDrawer() {
   const { isOpen, setOpen, lines, subtotalLabel, remove, setQty, count } = useCart();
@@ -60,21 +61,39 @@ export function CartDrawer() {
                 <ul className="space-y-4">
                   {lines.map((l) => (
                     <li key={l.id} className="flex gap-3 border-b border-smoke/30 pb-4">
-                      <div className="relative h-20 w-16 flex-shrink-0 overflow-hidden border border-smoke/40">
-                        <ProductTile product={l.product} className="h-full w-full" />
+                      <div className="w-16 flex-shrink-0 overflow-hidden border border-smoke/40 bg-pitch">
+                        {l.kind === "custom" && l.custom ? (
+                          <BuildPreview
+                            garmentId={l.custom.garmentId}
+                            colorway={l.custom.colorway}
+                            artId={l.custom.artId}
+                            artColor={l.custom.artColor}
+                            x={l.custom.x}
+                            y={l.custom.y}
+                            scale={l.custom.scale}
+                            rotation={l.custom.rotation}
+                            className="w-full"
+                          />
+                        ) : (
+                          l.product && (
+                            <ProductTile product={l.product} className="h-20 w-full" />
+                          )
+                        )}
                       </div>
                       <div className="flex flex-1 flex-col justify-between">
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <p className="font-mono text-[11px] tracking-widest text-bone">
-                              {l.product.name}
+                              {l.name}
                             </p>
-                            <p className="font-mono text-[10px] text-fog">SIZE {l.size}</p>
+                            <p className="font-mono text-[10px] text-fog">
+                              {l.kind === "custom" ? "CUSTOM BUILD · " : ""}SIZE {l.size}
+                            </p>
                           </div>
                           <button
                             onClick={() => remove(l.id)}
                             className="font-mono text-[10px] text-fog transition-colors hover:text-blood"
-                            aria-label={`Remove ${l.product.name}`}
+                            aria-label={`Remove ${l.name}`}
                           >
                             ✕
                           </button>

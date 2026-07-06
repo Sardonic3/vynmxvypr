@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { ProductTile } from "./ProductTile";
+import { BuildPreview } from "./BuildPreview";
 import { startCheckout, type CheckoutResult } from "@/lib/checkout";
 
 export function CartView() {
@@ -100,23 +101,45 @@ export function CartView() {
         <ul className="space-y-6">
           {lines.map((l) => (
             <li key={l.id} className="flex gap-4 border-b border-smoke/20 pb-6">
-              <Link
-                href={`/shop/${l.product.handle}`}
-                className="relative h-28 w-24 flex-shrink-0 overflow-hidden border border-smoke/40"
-              >
-                <ProductTile product={l.product} className="h-full w-full" />
-              </Link>
+              {l.kind === "custom" && l.custom ? (
+                <div className="w-24 flex-shrink-0 overflow-hidden border border-smoke/40 bg-pitch">
+                  <BuildPreview
+                    garmentId={l.custom.garmentId}
+                    colorway={l.custom.colorway}
+                    artId={l.custom.artId}
+                    artColor={l.custom.artColor}
+                    x={l.custom.x}
+                    y={l.custom.y}
+                    scale={l.custom.scale}
+                    rotation={l.custom.rotation}
+                    className="w-full"
+                  />
+                </div>
+              ) : (
+                <Link
+                  href={`/shop/${l.product!.handle}`}
+                  className="relative h-28 w-24 flex-shrink-0 overflow-hidden border border-smoke/40"
+                >
+                  <ProductTile product={l.product!} className="h-full w-full" />
+                </Link>
+              )}
               <div className="flex flex-1 flex-col justify-between">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <Link
-                      href={`/shop/${l.product.handle}`}
-                      className="font-mono text-xs tracking-widest text-bone transition-colors hover:text-ultra"
-                    >
-                      {l.product.name}
-                    </Link>
+                    {l.kind === "custom" ? (
+                      <span className="font-mono text-xs tracking-widest text-bone">
+                        {l.name}
+                      </span>
+                    ) : (
+                      <Link
+                        href={`/shop/${l.product!.handle}`}
+                        className="font-mono text-xs tracking-widest text-bone transition-colors hover:text-ultra"
+                      >
+                        {l.name}
+                      </Link>
+                    )}
                     <p className="mt-1 font-mono text-[10px] text-fog">
-                      SIZE {l.size}
+                      {l.kind === "custom" ? "CUSTOM BUILD · " : ""}SIZE {l.size}
                     </p>
                   </div>
                   <span className="font-mono text-xs text-bone">
