@@ -1,0 +1,13 @@
+# Cloudflare deployment config.
+#
+# This is a fully static site (Next.js `output: "export"` builds to ./out).
+# We deploy it as Cloudflare static assets — NOT via the Next.js/OpenNext
+# Workers runtime. Having this file present makes `wrangler deploy` publish the
+# ./out directory directly and skips Cloudflare's Next.js auto-detection.
+name = "vynmxvypr"
+compatibility_date = "2026-07-06"
+
+[assets]
+directory = "./out"
+# Serve ./out/404.html for unknown paths; auto-resolves /shop -> /shop/index.html
+not_found_handling = "404-page"
