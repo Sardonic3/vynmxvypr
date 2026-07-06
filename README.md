@@ -38,6 +38,22 @@ lib/
   checkout.ts          # checkout seam — swap the mock for Stripe/Shopify later
 ```
 
+## Deploy (static)
+
+The site builds to a fully static `out/` folder (`output: "export"`), so any
+static host works — no server runtime needed.
+
+**Cloudflare Pages / Netlify / GitHub Pages settings:**
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+| Node version | 18+ |
+
+Connect the GitHub repo, use the settings above, and deploy. Every push to
+`main` rebuilds and republishes automatically.
+
 ## Going live (later)
 
 - **Products:** replace `lib/products.ts` with a fetch from Stripe Products or Shopify — the UI consumes the same `Product` shape, so nothing else changes.

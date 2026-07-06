@@ -1,13 +1,24 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ProductCard } from "./ProductCard";
 import { CATEGORIES, byCategory, type Category } from "@/lib/products";
 
 type Filter = Category | "all";
 
-export function ShopGrid({ initial = "all" }: { initial?: Filter }) {
-  const [filter, setFilter] = useState<Filter>(initial);
+function isCategory(v: string | null): v is Category {
+  return !!v && CATEGORIES.some((c) => c.id === v);
+}
+
+export function ShopGrid() {
+  // Read the initial category from the URL (?c=tops) on the client, so the
+  // shop page itself can be statically prerendered.
+  const params = useSearchParams();
+  const fromUrl = params.get("c");
+  const [filter, setFilter] = useState<Filter>(
+    isCategory(fromUrl) ? fromUrl : "all"
+  );
   const products = byCategory(filter);
 
   const tabs: { id: Filter; label: string }[] = [

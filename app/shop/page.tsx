@@ -1,23 +1,13 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ShopGrid } from "@/components/ShopGrid";
-import { CATEGORIES, type Category } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Shop",
   description: "The full VYNMXVYPR catalog — tops, outerwear, headwear, and accessories.",
 };
 
-function isCategory(v: string | undefined): v is Category {
-  return !!v && CATEGORIES.some((c) => c.id === v);
-}
-
-export default function ShopPage({
-  searchParams,
-}: {
-  searchParams: { c?: string };
-}) {
-  const initial = isCategory(searchParams.c) ? searchParams.c : "all";
-
+export default function ShopPage() {
   return (
     <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-32 md:px-8">
       <header className="mb-12">
@@ -33,7 +23,15 @@ export default function ShopPage({
         </p>
       </header>
 
-      <ShopGrid initial={initial} />
+      <Suspense
+        fallback={
+          <p className="font-mono text-[10px] tracking-widest text-fog/50">
+            TUNING…
+          </p>
+        }
+      >
+        <ShopGrid />
+      </Suspense>
     </div>
   );
 }
