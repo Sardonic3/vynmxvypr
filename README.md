@@ -69,6 +69,20 @@ cleanly to `localStorage`/cart and re-renders from the registry.
 - **Real print-on-demand:** replace `lib/garments.ts` with a live blanks catalog;
   send the `CustomBuild` payload to your fulfilment provider at checkout.
 
+## Region pricing (India)
+
+Visitors whose device timezone/locale indicates India see **market-tuned ₹
+prices**; everyone else sees the USD list. The two lists are independent by
+design (Indian street pricing, not FX conversion), and each audience only ever
+sees its own numbers. Detection is client-side (`lib/currency.tsx`) so the
+site stays fully static.
+
+- **Edit INR prices:** the `PRODUCT_INR` / `GARMENT_INR` tables and
+  `PRINT_SURCHARGE` / `SHIPPING` in `lib/currency.tsx` (paise; keyed by id).
+- **USD prices:** stay on the products/garments themselves, as before.
+- **Preview either view:** append `?cur=inr` or `?cur=usd` to any URL —
+  persists for that browser session.
+
 ## Deploy (static)
 
 The site builds to a fully static `out/` folder (`output: "export"`), so any

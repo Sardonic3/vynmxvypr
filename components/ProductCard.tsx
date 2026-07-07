@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProductTile } from "./ProductTile";
-import { formatPrice, type Product } from "@/lib/products";
+import { Price } from "./Price";
+import type { Product } from "@/lib/products";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
@@ -39,9 +40,10 @@ export function ProductCard({ product }: { product: Product }) {
             {product.tagline}
           </p>
         </div>
-        <span className="whitespace-nowrap font-mono text-xs text-bone">
-          {formatPrice(product.price)}
-        </span>
+        <Price
+          product={product}
+          className="whitespace-nowrap font-mono text-xs text-bone"
+        />
       </div>
     </Link>
   );

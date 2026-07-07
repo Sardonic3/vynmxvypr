@@ -5,12 +5,8 @@ import { AddToCart } from "@/components/AddToCart";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductTile } from "@/components/ProductTile";
 import { GlitchText } from "@/components/GlitchText";
-import {
-  PRODUCTS,
-  formatPrice,
-  getProduct,
-  byCategory,
-} from "@/lib/products";
+import { Price } from "@/components/Price";
+import { PRODUCTS, getProduct, byCategory } from "@/lib/products";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.handle }));
@@ -75,9 +71,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           <p className="mt-3 font-mono text-sm text-fog">{product.tagline}</p>
 
           <div className="mt-6 flex items-center gap-4">
-            <span className="font-mono text-2xl text-bone">
-              {formatPrice(product.price)}
-            </span>
+            <Price product={product} className="font-mono text-2xl text-bone" />
             <span className="font-mono text-[10px] tracking-widest text-fog/50">
               {product.category.toUpperCase()}
             </span>

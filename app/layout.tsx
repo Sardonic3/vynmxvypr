@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
+import { CurrencyProvider } from "@/lib/currency";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Cursor } from "@/components/Cursor";
@@ -69,13 +70,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${mono.variable} ${display.variable}`}>
       <body className="grain scanlines vignette min-h-screen bg-void text-bone">
-        <CartProvider>
-          <Cursor />
-          <Nav />
-          <CartDrawer />
-          <main className="relative">{children}</main>
-          <Footer />
-        </CartProvider>
+        <CurrencyProvider>
+          <CartProvider>
+            <Cursor />
+            <Nav />
+            <CartDrawer />
+            <main className="relative">{children}</main>
+            <Footer />
+          </CartProvider>
+        </CurrencyProvider>
       </body>
     </html>
   );

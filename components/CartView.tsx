@@ -3,18 +3,19 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
-import { formatPrice } from "@/lib/products";
+import { useCurrency, SHIPPING } from "@/lib/currency";
 import { ProductTile } from "./ProductTile";
 import { BuildPreview } from "./BuildPreview";
 import { startCheckout, type CheckoutResult } from "@/lib/checkout";
 
 export function CartView() {
   const { lines, subtotal, subtotalLabel, remove, setQty, clear, count } = useCart();
+  const { currency, format } = useCurrency();
   const [processing, setProcessing] = useState(false);
   const [order, setOrder] = useState<CheckoutResult | null>(null);
 
-  const SHIPPING_FREE_OVER = 15000;
-  const shipping = subtotal >= SHIPPING_FREE_OVER || subtotal === 0 ? 0 : 1200;
+  const rules = SHIPPING[currency];
+  const shipping = subtotal >= rules.freeOver || subtotal === 0 ? 0 : rules.fee;
   const total = subtotal + shipping;
 
   async function handleCheckout() {
@@ -46,7 +47,7 @@ export function CartView() {
           </div>
           <div className="mt-3 flex justify-between font-mono text-[11px] tracking-widest">
             <span className="text-fog">TOTAL</span>
-            <span className="text-bone">{formatPrice(order.total)}</span>
+            <span className="text-bone">{format(order.total)}</span>
           </div>
         </div>
         <p className="mx-auto mt-6 max-w-[40ch] font-mono text-[10px] leading-relaxed text-fog/50">
@@ -143,7 +144,7 @@ export function CartView() {
                     </p>
                   </div>
                   <span className="font-mono text-xs text-bone">
-                    {formatPrice(l.lineTotal)}
+                    {format(l.lineTotal)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
@@ -193,17 +194,17 @@ export function CartView() {
             <div className="flex justify-between">
               <dt className="text-fog">SHIPPING</dt>
               <dd className="text-bone">
-                {shipping === 0 ? "FREE" : formatPrice(shipping)}
+                {shipping === 0 ? "FREE" : format(shipping)}
               </dd>
             </div>
             {shipping > 0 && (
               <p className="font-mono text-[9px] leading-relaxed text-fog/50">
-                FREE SHIPPING OVER {formatPrice(SHIPPING_FREE_OVER)}
+                FREE SHIPPING OVER {format(rules.freeOver)}
               </p>
             )}
             <div className="flex justify-between border-t border-smoke/30 pt-3 text-sm">
               <dt className="text-bone">TOTAL</dt>
-              <dd className="text-ultra">{formatPrice(total)}</dd>
+              <dd className="text-ultra">{format(total)}</dd>
             </div>
           </dl>
 

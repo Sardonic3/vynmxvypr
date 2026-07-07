@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useCart, type CustomBuild } from "@/lib/cart";
-import { formatPrice } from "@/lib/products";
+import {
+  useCurrency,
+  garmentBaseMinor,
+  printSurchargeMinor,
+} from "@/lib/currency";
 import {
   GARMENTS,
   getGarment,
@@ -50,6 +54,7 @@ const NUDGE = 0.025;
 
 export function Builder() {
   const { addCustom } = useCart();
+  const { currency, format } = useCurrency();
   const [d, setD] = useState<DesignState>(DEFAULT);
   const [pulse, setPulse] = useState(false);
   const [dragActive, setDragActive] = useState(false);
@@ -93,7 +98,12 @@ export function Builder() {
     });
   }, [d.garmentId]);
 
-  const unitPrice = garment.basePrice + (d.artId ? CUSTOM_PRINT_SURCHARGE : 0);
+  // Display pricing follows the visitor's currency; the stored build keeps
+  // USD as the canonical fallback (see CustomBuild.price).
+  const baseDisplay = garmentBaseMinor(garment, currency);
+  const surchargeDisplay = printSurchargeMinor(currency);
+  const unitDisplay = baseDisplay + (d.artId ? surchargeDisplay : 0);
+  const unitPriceUSD = garment.basePrice + (d.artId ? CUSTOM_PRINT_SURCHARGE : 0);
 
   function place(clientX: number, clientY: number) {
     const el = zoneRef.current;
@@ -152,7 +162,7 @@ export function Builder() {
       y: d.y,
       scale: d.scale,
       rotation: d.rotation,
-      price: unitPrice,
+      price: unitPriceUSD,
     };
     addCustom(build, d.size, 1);
     setPulse(true);
@@ -368,17 +378,17 @@ export function Builder() {
           <dl className="mb-4 space-y-2 font-mono text-[11px] tracking-widest">
             <div className="flex justify-between">
               <dt className="text-fog">{garment.name}</dt>
-              <dd className="text-bone">{formatPrice(garment.basePrice)}</dd>
+              <dd className="text-bone">{format(baseDisplay)}</dd>
             </div>
             {d.artId && (
               <div className="flex justify-between">
                 <dt className="text-fog">CUSTOM PRINT</dt>
-                <dd className="text-bone">+{formatPrice(CUSTOM_PRINT_SURCHARGE)}</dd>
+                <dd className="text-bone">+{format(surchargeDisplay)}</dd>
               </div>
             )}
             <div className="flex justify-between border-t border-smoke/30 pt-2 text-sm">
               <dt className="text-bone">UNIT</dt>
-              <dd className="text-ultra">{formatPrice(unitPrice)}</dd>
+              <dd className="text-ultra">{format(unitDisplay)}</dd>
             </div>
           </dl>
 

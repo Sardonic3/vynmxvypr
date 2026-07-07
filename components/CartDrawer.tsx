@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCart } from "@/lib/cart";
-import { formatPrice } from "@/lib/products";
+import { useCurrency } from "@/lib/currency";
 import { ProductTile } from "./ProductTile";
 import { BuildPreview } from "./BuildPreview";
 
 export function CartDrawer() {
   const { isOpen, setOpen, lines, subtotalLabel, remove, setQty, count } = useCart();
+  const { format } = useCurrency();
 
   return (
     <AnimatePresence>
@@ -119,7 +120,7 @@ export function CartDrawer() {
                             </button>
                           </div>
                           <span className="font-mono text-[11px] text-bone">
-                            {formatPrice(l.lineTotal)}
+                            {format(l.lineTotal)}
                           </span>
                         </div>
                       </div>

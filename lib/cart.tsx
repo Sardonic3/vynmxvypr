@@ -9,8 +9,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { PRODUCTS, formatPrice, type Product } from "./products";
-import type { GarmentShape } from "./garments";
+import { PRODUCTS, type Product } from "./products";
+import { getGarment, type GarmentShape } from "./garments";
+import {
+  useCurrency,
+  productPriceMinor,
+  garmentBaseMinor,
+  printSurchargeMinor,
+  formatMinor,
+} from "./currency";
 
 /**
  * A one-off custom build created in the `/build` studio. Everything here is
@@ -162,6 +169,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, { lines: [] });
   const [isOpen, setOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const { currency } = useCurrency();
 
   // Load from localStorage once on mount.
   useEffect(() => {
@@ -194,27 +202,35 @@ export function CartProvider({ children }: { children: ReactNode }) {
           const name = l.custom.artName
             ? `${l.custom.garmentName} × ${l.custom.artName}`
             : `${l.custom.garmentName} — BLANK`;
+          // Reprice from the garment registry in the active currency; the
+          // stored USD price is only a fallback for retired garments.
+          const garment = getGarment(l.custom.garmentId);
+          const unitPrice = garment
+            ? garmentBaseMinor(garment, currency) +
+              (l.custom.artId ? printSurchargeMinor(currency) : 0)
+            : l.custom.price;
           return {
             id: l.id,
             size: l.size,
             qty: l.qty,
             kind: "custom",
             name,
-            unitPrice: l.custom.price,
-            lineTotal: l.custom.price * l.qty,
+            unitPrice,
+            lineTotal: unitPrice * l.qty,
             custom: l.custom,
           };
         }
         const product = PRODUCTS.find((p) => p.id === l.productId);
         if (!product) return null;
+        const unitPrice = productPriceMinor(product, currency);
         return {
           id: l.id,
           size: l.size,
           qty: l.qty,
           kind: "catalog",
           name: product.name,
-          unitPrice: product.price,
-          lineTotal: product.price * l.qty,
+          unitPrice,
+          lineTotal: unitPrice * l.qty,
           product,
         };
       })
@@ -227,7 +243,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       lines: enriched,
       count,
       subtotal,
-      subtotalLabel: formatPrice(subtotal),
+      subtotalLabel: formatMinor(subtotal, currency),
       add: (productId, size, qty) => {
         dispatch({ type: "add", productId, size, qty });
         setOpen(true);
@@ -242,7 +258,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       isOpen,
       setOpen,
     };
-  }, [state.lines, isOpen]);
+  }, [state.lines, isOpen, currency]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
