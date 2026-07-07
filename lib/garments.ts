@@ -21,7 +21,10 @@ export type GarmentShape =
   | "shell"
   | "vest"
   | "cap"
-  | "beanie";
+  | "beanie"
+  | "tank"
+  | "bucket"
+  | "tote";
 
 /**
  * The rectangular area on a garment where art may be placed, expressed as
@@ -57,8 +60,8 @@ const ONE = ["OS"];
 export const CUSTOM_PRINT_SURCHARGE = 1000; // $10.00
 
 // Dark-forward palette pulled from tailwind.config.ts brand tokens.
-const BODY_DARK = ["#0a0a0b", "#1a1a1d", "#050506", "#e8e8e6", "#8b1a1a"];
-const BODY_ACCENTS = ["#0a0a0b", "#1a1a1d", "#e8e8e6", "#a855f7", "#22d3ee"];
+const BODY_DARK = ["#0a0a0b", "#1a1a1d", "#2a2a2f", "#e8e8e6", "#8b1a1a", "#a855f7"];
+const BODY_ACCENTS = ["#0a0a0b", "#1a1a1d", "#2a2a2f", "#e8e8e6", "#a855f7", "#22d3ee", "#7cff5a"];
 
 export const GARMENTS: Garment[] = [
   {
@@ -137,6 +140,39 @@ export const GARMENTS: Garment[] = [
     sizes: ONE,
     colorways: BODY_ACCENTS,
     printZone: { x: 0.37, y: 0.44, w: 0.26, h: 0.18 },
+  },
+  {
+    id: "blank-tank",
+    name: "BLANK TANK",
+    shape: "tank",
+    category: "tops",
+    basePrice: 4800,
+    tagline: "Less fabric. More signal.",
+    sizes: APPAREL,
+    colorways: BODY_DARK,
+    printZone: { x: 0.34, y: 0.3, w: 0.32, h: 0.32 },
+  },
+  {
+    id: "blank-bucket",
+    name: "BLANK BUCKET",
+    shape: "bucket",
+    category: "headwear",
+    basePrice: 5200,
+    tagline: "Shade for the surveilled.",
+    sizes: ONE,
+    colorways: BODY_ACCENTS,
+    printZone: { x: 0.37, y: 0.34, w: 0.26, h: 0.16 },
+  },
+  {
+    id: "blank-tote",
+    name: "BLANK TOTE",
+    shape: "tote",
+    category: "accessories",
+    basePrice: 3500,
+    tagline: "Carry the dead air.",
+    sizes: ONE,
+    colorways: BODY_ACCENTS,
+    printZone: { x: 0.32, y: 0.44, w: 0.36, h: 0.28 },
   },
 ];
 

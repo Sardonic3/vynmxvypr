@@ -212,6 +212,272 @@ export const ART_PRESETS: ArtPreset[] = [
   },
 ];
 
+// ---- Reference-directed drops (dark ink / graffiti tee direction) ----------
+// Translated from the brand's reference board: skull-octopus ink art, snake &
+// dagger tattoo work, scrawled-slogan lettering, the radiating-eye tee, and
+// the scribble-head figure. All currentColor, multitone via opacity.
+
+ART_PRESETS.push(
+  {
+    id: "kraken",
+    name: "KRAKEN SKULL",
+    node: (
+      <>
+        {/* cracked skull dome */}
+        <path
+          d="M32 34C32 16 68 16 68 34C68 42 66 47 63 50L60 44L55 52L50 45L45 52L40 44L37 50C34 47 32 42 32 34Z"
+          fill="currentColor"
+        />
+        <path d="M50 18L48 26L52 30L49 34" fill="none" stroke="currentColor" strokeWidth="1.4" opacity="0.5" />
+        {/* hollow eyes (punched out with background-toned overlay not possible — use outline) */}
+        <ellipse cx="42" cy="35" rx="5" ry="6" fill="currentColor" opacity="0.25" />
+        <ellipse cx="58" cy="35" rx="5" ry="6" fill="currentColor" opacity="0.25" />
+        {/* tentacles radiating down */}
+        <path d="M36 50C28 62 16 64 8 58C16 70 30 72 38 62Z" fill="currentColor" opacity="0.85" />
+        <path d="M64 50C72 62 84 64 92 58C84 70 70 72 62 62Z" fill="currentColor" opacity="0.85" />
+        <path d="M42 54C38 70 28 80 16 82C30 88 44 76 47 60Z" fill="currentColor" />
+        <path d="M58 54C62 70 72 80 84 82C70 88 56 76 53 60Z" fill="currentColor" />
+        <path d="M48 58L44 92L50 84L56 92L52 58Z" fill="currentColor" />
+        {/* suckers */}
+        <circle cx="22" cy="74" r="1.8" fill="currentColor" opacity="0.5" />
+        <circle cx="30" cy="68" r="1.8" fill="currentColor" opacity="0.5" />
+        <circle cx="78" cy="74" r="1.8" fill="currentColor" opacity="0.5" />
+        <circle cx="70" cy="68" r="1.8" fill="currentColor" opacity="0.5" />
+        <circle cx="48" cy="80" r="1.6" fill="currentColor" opacity="0.5" />
+      </>
+    ),
+  },
+  {
+    id: "serpent-dagger",
+    name: "SERPENT DAGGER",
+    node: (
+      <>
+        {/* dagger */}
+        <path d="M50 6L54 14L54 60L50 70L46 60L46 14Z" fill="currentColor" opacity="0.9" />
+        <rect x="38" y="16" width="24" height="4" rx="1" fill="currentColor" />
+        <rect x="47" y="8" width="6" height="10" fill="currentColor" opacity="0.6" />
+        <path d="M50 70L50 78" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+        {/* serpent coiling in S-curves */}
+        <path
+          d="M26 26C36 22 44 28 44 36C44 44 34 46 30 42M56 32C68 28 78 36 72 46C66 54 54 50 54 44M32 58C24 66 30 78 42 78C54 78 58 70 54 62"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        {/* head + tongue */}
+        <path d="M42 76C46 80 52 82 58 80L66 84L60 88C50 92 40 88 36 80Z" fill="currentColor" />
+        <path d="M66 84L74 84M74 84L78 81M74 84L78 87" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.8" />
+        <circle cx="52" cy="82" r="1.5" fill="currentColor" opacity="0.4" />
+      </>
+    ),
+  },
+  {
+    id: "scrawl",
+    name: "SEEK STATIC",
+    node: (
+      <>
+        <text
+          x="50"
+          y="42"
+          textAnchor="middle"
+          fontFamily="var(--font-mono), monospace"
+          fontSize="22"
+          fontWeight="800"
+          letterSpacing="-1"
+          fill="currentColor"
+          transform="rotate(-4 50 42)"
+        >
+          SEEK
+        </text>
+        <text
+          x="50"
+          y="66"
+          textAnchor="middle"
+          fontFamily="var(--font-mono), monospace"
+          fontSize="15"
+          fontWeight="800"
+          letterSpacing="0.5"
+          fill="currentColor"
+          transform="rotate(2 50 66)"
+        >
+          STATIC
+        </text>
+        {/* jagged underline slashes, like marker strokes */}
+        <path d="M22 74L36 71L32 76L48 72L44 78L62 73L58 78L78 74" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" opacity="0.8" />
+        <path d="M70 30L76 22M74 30L80 26" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+        <path d="M20 26L26 34M26 26L20 34" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+      </>
+    ),
+  },
+  {
+    id: "real-eyes",
+    name: "REAL EYES",
+    node: (
+      <>
+        {/* radiating burst */}
+        {Array.from({ length: 20 }).map((_, i) => {
+          const a = (i / 20) * Math.PI * 2 + 0.15;
+          const r1 = 24 + (i % 3) * 3;
+          const r2 = 42 + (i % 4) * 4;
+          return (
+            <path
+              key={i}
+              d={`M${50 + Math.cos(a) * r1} ${50 + Math.sin(a) * r1}L${50 + Math.cos(a) * r2} ${50 + Math.sin(a) * r2}`}
+              stroke="currentColor"
+              strokeWidth="1.2"
+              opacity="0.45"
+            />
+          );
+        })}
+        {/* arched text */}
+        <defs>
+          <path id="vx-arc-top" d="M18 52 A32 32 0 0 1 82 52" fill="none" />
+          <path id="vx-arc-bot" d="M20 56 A30 30 0 0 0 80 56" fill="none" />
+        </defs>
+        <text fontFamily="var(--font-mono), monospace" fontSize="9.5" fontWeight="700" letterSpacing="1" fill="currentColor">
+          <textPath href="#vx-arc-top" startOffset="50%" textAnchor="middle">
+            REAL EYES REALIZE
+          </textPath>
+        </text>
+        <text fontFamily="var(--font-mono), monospace" fontSize="9.5" fontWeight="700" letterSpacing="1.5" fill="currentColor">
+          <textPath href="#vx-arc-bot" startOffset="50%" textAnchor="middle">
+            REAL LIES
+          </textPath>
+        </text>
+        {/* the eye */}
+        <path d="M32 50C32 50 39 42 50 42C61 42 68 50 68 50C68 50 61 58 50 58C39 58 32 50 32 50Z" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="50" cy="50" r="5.5" fill="currentColor" opacity="0.85" />
+        <circle cx="48" cy="48" r="1.4" fill="currentColor" opacity="0.3" />
+      </>
+    ),
+  },
+  {
+    id: "scribble-head",
+    name: "SCRIBBLE HEAD",
+    node: (
+      <>
+        {/* neck + jaw line-art */}
+        <path
+          d="M38 92C40 82 38 74 40 66C42 58 46 54 50 54C56 54 62 60 62 70C62 80 58 86 60 92"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          opacity="0.8"
+        />
+        <path d="M46 66C48 68 52 68 54 66" fill="none" stroke="currentColor" strokeWidth="1.4" opacity="0.7" />
+        {/* scribble storm over the eyes */}
+        <path
+          d="M28 34C36 22 52 18 60 26C70 18 82 28 74 36C84 40 78 52 66 48C70 58 54 60 48 52C40 60 26 54 32 44C22 44 20 36 28 34Z
+             M34 32C42 26 54 26 58 32M40 40C48 34 62 36 66 42M36 46C44 40 58 42 62 48"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          opacity="0.6"
+        />
+        {/* bold word punched through */}
+        <text
+          x="50"
+          y="42"
+          textAnchor="middle"
+          fontFamily="var(--font-mono), monospace"
+          fontSize="17"
+          fontWeight="800"
+          letterSpacing="0.5"
+          fill="currentColor"
+        >
+          NOISE
+        </text>
+      </>
+    ),
+  },
+  {
+    id: "barcode",
+    name: "DEAD STOCK",
+    node: (
+      <>
+        {[8, 13, 16, 22, 27, 30, 36, 40, 46, 49, 55, 60, 63, 69, 74, 78, 84, 88].map((x, i) => (
+          <rect key={x} x={x} y="26" width={i % 3 === 0 ? 3.4 : 1.6} height="40" fill="currentColor" opacity={i % 4 === 3 ? 0.55 : 1} />
+        ))}
+        <text x="50" y="78" textAnchor="middle" fontFamily="var(--font-mono), monospace" fontSize="8" letterSpacing="4" fill="currentColor" opacity="0.8">
+          0000-VX-404
+        </text>
+      </>
+    ),
+  },
+  {
+    id: "antenna",
+    name: "LAST BROADCAST",
+    node: (
+      <>
+        {/* mast */}
+        <path d="M50 12L38 88M50 12L62 88M42 64L58 64M44 48L56 48M46 32L54 32M38 88L62 88" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M38 88L50 64L62 88" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.5" />
+        {/* dying broadcast arcs */}
+        <path d="M34 20C42 12 58 12 66 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.9" />
+        <path d="M28 14C40 3 60 3 72 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="6 5" opacity="0.55" />
+        <circle cx="50" cy="12" r="2.5" fill="currentColor" />
+      </>
+    ),
+  },
+  {
+    id: "flatline",
+    name: "FLATLINE",
+    node: (
+      <>
+        <path
+          d="M4 54H24L30 40L38 66L46 30L52 54H62L66 46L70 54H96"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+        <path d="M70 54H96" stroke="currentColor" strokeWidth="3" strokeLinecap="round" opacity="0.4" />
+        <text x="78" y="44" fontFamily="var(--font-mono), monospace" fontSize="8" letterSpacing="1" fill="currentColor" opacity="0.7">
+          0BPM
+        </text>
+      </>
+    ),
+  },
+  {
+    id: "moth",
+    name: "VOID MOTH",
+    node: (
+      <>
+        {/* wings */}
+        <path d="M48 46C34 30 12 28 8 42C4 56 26 62 44 56Z" fill="currentColor" opacity="0.85" />
+        <path d="M52 46C66 30 88 28 92 42C96 56 74 62 56 56Z" fill="currentColor" opacity="0.85" />
+        <path d="M46 56C34 60 24 74 30 80C38 86 46 72 48 62Z" fill="currentColor" opacity="0.6" />
+        <path d="M54 56C66 60 76 74 70 80C62 86 54 72 52 62Z" fill="currentColor" opacity="0.6" />
+        {/* eyespots */}
+        <circle cx="26" cy="44" r="4" fill="currentColor" opacity="0.25" />
+        <circle cx="74" cy="44" r="4" fill="currentColor" opacity="0.25" />
+        {/* body + skull hint */}
+        <ellipse cx="50" cy="56" rx="5" ry="14" fill="currentColor" />
+        <circle cx="50" cy="42" r="5" fill="currentColor" />
+        <path d="M46 30L50 38L54 30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <circle cx="48" cy="41" r="1.2" fill="currentColor" opacity="0.3" />
+        <circle cx="52" cy="41" r="1.2" fill="currentColor" opacity="0.3" />
+      </>
+    ),
+  },
+  {
+    id: "vx-mono",
+    name: "VX MONOGRAM",
+    node: (
+      <>
+        <rect x="14" y="14" width="72" height="72" fill="none" stroke="currentColor" strokeWidth="2.5" />
+        <rect x="20" y="20" width="60" height="60" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.4" />
+        {/* interlocked V + X */}
+        <path d="M28 30L42 68L50 46" fill="none" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+        <path d="M52 30L72 70M72 30L52 70" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" opacity="0.85" />
+        <circle cx="50" cy="78" r="1.8" fill="currentColor" opacity="0.6" />
+      </>
+    ),
+  }
+);
+
 export function getArtPreset(id: string): ArtPreset | undefined {
   return ART_PRESETS.find((a) => a.id === id);
 }

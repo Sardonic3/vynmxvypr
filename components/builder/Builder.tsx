@@ -41,10 +41,18 @@ const DEFAULT: DesignState = {
 
 const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 
+/** Snap a fraction to dead-center when close enough (feels magnetic while dragging). */
+const SNAP = 0.045;
+const snapCenter = (n: number) => (Math.abs(n - 0.5) < SNAP ? 0.5 : n);
+
+/** One tap of the nudge pad moves the art by this fraction of the print zone. */
+const NUDGE = 0.025;
+
 export function Builder() {
   const { addCustom } = useCart();
   const [d, setD] = useState<DesignState>(DEFAULT);
   const [pulse, setPulse] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
   const zoneRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
@@ -93,8 +101,16 @@ export function Builder() {
     const r = el.getBoundingClientRect();
     setD((prev) => ({
       ...prev,
-      x: clamp((clientX - r.left) / r.width),
-      y: clamp((clientY - r.top) / r.height),
+      x: snapCenter(clamp((clientX - r.left) / r.width)),
+      y: snapCenter(clamp((clientY - r.top) / r.height)),
+    }));
+  }
+
+  function nudge(dx: number, dy: number) {
+    setD((prev) => ({
+      ...prev,
+      x: clamp(prev.x + dx),
+      y: clamp(prev.y + dy),
     }));
   }
 
@@ -102,6 +118,7 @@ export function Builder() {
     ? {
         onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => {
           dragging.current = true;
+          setDragActive(true);
           e.currentTarget.setPointerCapture(e.pointerId);
           place(e.clientX, e.clientY);
         },
@@ -110,6 +127,7 @@ export function Builder() {
         },
         onPointerUp: (e: React.PointerEvent<HTMLDivElement>) => {
           dragging.current = false;
+          setDragActive(false);
           try {
             e.currentTarget.releasePointerCapture(e.pointerId);
           } catch {
@@ -163,10 +181,15 @@ export function Builder() {
             scale={d.scale}
             rotation={d.rotation}
             showZoneOutline={!!d.artId}
+            showCenterGuide={dragActive}
             zoneRef={zoneRef}
             zoneProps={zoneProps}
-            className="mx-auto max-w-[360px]"
+            className="mx-auto max-w-[280px] sm:max-w-[360px]"
           />
+          <div className="pointer-events-none absolute bottom-3 left-4 font-mono text-[10px] tracking-widest text-bone/50">
+            {garment.name}
+            {d.size ? ` · ${d.size}` : ""}
+          </div>
           <p className="mt-3 text-center font-mono text-[10px] tracking-widest text-fog/60">
             {d.artId ? "DRAG ART TO REPOSITION" : "PICK ART BELOW TO BEGIN"}
           </p>
@@ -304,14 +327,37 @@ export function Builder() {
                   display={`${Math.round(d.rotation)}°`}
                   onChange={(v) => setD((prev) => ({ ...prev, rotation: v }))}
                 />
-                <button
-                  onClick={() =>
-                    setD((prev) => ({ ...prev, x: 0.5, y: 0.5, scale: 0.7, rotation: 0 }))
-                  }
-                  className="font-mono text-[10px] tracking-widest text-fog transition-colors hover:text-ultra"
-                >
-                  RESET PLACEMENT ↺
-                </button>
+
+                {/* nudge pad + center */}
+                <div className="flex items-center gap-6">
+                  <div className="grid grid-cols-3 gap-1">
+                    <span />
+                    <NudgeBtn label="▲" onClick={() => nudge(0, -NUDGE)} />
+                    <span />
+                    <NudgeBtn label="◀" onClick={() => nudge(-NUDGE, 0)} />
+                    <NudgeBtn label="●" onClick={() => setD((p) => ({ ...p, x: 0.5, y: 0.5 }))} title="Center" />
+                    <NudgeBtn label="▶" onClick={() => nudge(NUDGE, 0)} />
+                    <span />
+                    <NudgeBtn label="▼" onClick={() => nudge(0, NUDGE)} />
+                    <span />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <button
+                      onClick={() => setD((p) => ({ ...p, x: 0.5, y: 0.5 }))}
+                      className="border border-smoke/50 px-3 py-2 font-mono text-[10px] tracking-widest text-bone transition-colors hover:border-ultra hover:text-ultra"
+                    >
+                      CENTER ⊕
+                    </button>
+                    <button
+                      onClick={() =>
+                        setD((prev) => ({ ...prev, x: 0.5, y: 0.5, scale: 0.7, rotation: 0 }))
+                      }
+                      className="font-mono text-[10px] tracking-widest text-fog transition-colors hover:text-ultra"
+                    >
+                      RESET ↺
+                    </button>
+                  </div>
+                </div>
               </div>
             </Section>
           </>
@@ -390,12 +436,32 @@ function Swatch({
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`h-8 w-8 border transition-transform ${
+      className={`h-9 w-9 border transition-transform ${
         active ? "border-ultra ring-1 ring-ultra" : "border-smoke/50 hover:scale-110"
       }`}
       style={{ backgroundColor: color }}
       title={color}
     />
+  );
+}
+
+function NudgeBtn({
+  label,
+  onClick,
+  title,
+}: {
+  label: string;
+  onClick: () => void;
+  title?: string;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      title={title}
+      className="flex h-9 w-9 items-center justify-center border border-smoke/50 font-mono text-[10px] text-bone transition-colors hover:border-ultra hover:text-ultra"
+    >
+      {label}
+    </button>
   );
 }
 

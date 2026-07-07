@@ -92,6 +92,24 @@ function body(shape: GarmentShape) {
           <rect x="104" y="298" width="192" height="34" rx="10" />
         </>
       );
+    case "tank":
+      return (
+        <path d="M138 56 L128 130 L120 160 L120 420 L280 420 L280 160 L272 130 L262 56 L244 62 C240 110 224 140 200 140 C176 140 160 110 156 62 Z" />
+      );
+    case "bucket":
+      return (
+        <>
+          <path d="M120 236 Q120 140 200 140 Q280 140 280 236 Z" />
+          <path d="M78 236 L120 236 L280 236 L322 236 Q330 280 200 284 Q70 280 78 236 Z" />
+        </>
+      );
+    case "tote":
+      return (
+        <>
+          <path d="M148 120 Q148 70 200 70 Q252 70 252 120 L252 186 L232 186 L232 122 Q232 90 200 90 Q168 90 168 122 L168 186 L148 186 Z" />
+          <path d="M116 180 L284 180 L296 430 L104 430 Z" />
+        </>
+      );
   }
 }
 
@@ -125,5 +143,16 @@ function seams(shape: GarmentShape) {
           <path d="M104 314 H296" />
         </>
       );
+    case "tank":
+      return <path d="M160 66 C168 116 184 134 200 134 C216 134 232 116 240 66" />;
+    case "bucket":
+      return (
+        <>
+          <path d="M120 236 L280 236" />
+          <path d="M132 196 Q200 182 268 196" opacity="0.6" />
+        </>
+      );
+    case "tote":
+      return <path d="M128 196 L272 196" opacity="0.6" />;
   }
 }

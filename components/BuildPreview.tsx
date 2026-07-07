@@ -26,6 +26,7 @@ export function BuildPreview({
   rotation,
   className = "",
   showZoneOutline = false,
+  showCenterGuide = false,
   zoneRef,
   zoneProps,
 }: {
@@ -39,6 +40,8 @@ export function BuildPreview({
   rotation: number;
   className?: string;
   showZoneOutline?: boolean;
+  /** faint crosshair at the print-zone center — shown while dragging so snap is visible */
+  showCenterGuide?: boolean;
   zoneRef?: Ref<HTMLDivElement>;
   zoneProps?: HTMLAttributes<HTMLDivElement>;
 }) {
@@ -60,6 +63,19 @@ export function BuildPreview({
           border: showZoneOutline ? "1px dashed rgba(168,85,247,0.5)" : undefined,
         }}
       >
+        {showCenterGuide && (
+          <>
+            <div
+              className="pointer-events-none absolute inset-y-0 left-1/2 w-px"
+              style={{ background: "rgba(168,85,247,0.55)" }}
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 top-1/2 h-px"
+              style={{ background: "rgba(168,85,247,0.55)" }}
+            />
+          </>
+        )}
+
         {artId && (
           <div
             className="pointer-events-none absolute"
