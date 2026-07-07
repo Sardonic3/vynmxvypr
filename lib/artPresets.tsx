@@ -478,6 +478,93 @@ ART_PRESETS.push(
   }
 );
 
+// ---- QUIET SIGNALS — minimal type drop --------------------------------------
+// Premium, typography-only pieces: one or two words, wide tracking, hairline
+// rules, lots of air. Set in the display face (Space Grotesk) for a cleaner,
+// classier read than the mono glyphs above.
+
+const DISPLAY = "var(--font-display), system-ui, sans-serif";
+
+ART_PRESETS.push(
+  {
+    id: "type-dead-air",
+    name: "DEAD AIR",
+    node: (
+      <>
+        <path d="M22 38H78" stroke="currentColor" strokeWidth="0.8" opacity="0.5" />
+        <text x="50" y="55" textAnchor="middle" fontFamily={DISPLAY} fontSize="13" fontWeight="500" letterSpacing="7" fill="currentColor">
+          DEAD AIR
+        </text>
+        <path d="M22 62H78" stroke="currentColor" strokeWidth="0.8" opacity="0.5" />
+      </>
+    ),
+  },
+  {
+    id: "type-void",
+    name: "VOID.",
+    node: (
+      <text x="50" y="57" textAnchor="middle" fontFamily={DISPLAY} fontSize="22" fontWeight="600" letterSpacing="4" fill="currentColor">
+        VOID.
+      </text>
+    ),
+  },
+  {
+    id: "type-ghost",
+    name: "GHOST",
+    node: (
+      <>
+        <text x="47" y="54" textAnchor="middle" fontFamily={DISPLAY} fontSize="18" fontWeight="600" letterSpacing="5" fill="currentColor" opacity="0.18">
+          GHOST
+        </text>
+        <text x="53" y="56" textAnchor="middle" fontFamily={DISPLAY} fontSize="18" fontWeight="600" letterSpacing="5" fill="currentColor" opacity="0.38">
+          GHOST
+        </text>
+        <text x="50" y="55" textAnchor="middle" fontFamily={DISPLAY} fontSize="18" fontWeight="600" letterSpacing="5" fill="currentColor">
+          GHOST
+        </text>
+      </>
+    ),
+  },
+  {
+    id: "type-static",
+    name: "STATIC",
+    node: (
+      <>
+        <text x="48" y="55" textAnchor="middle" fontFamily={DISPLAY} fontSize="13" fontWeight="500" letterSpacing="9" fill="currentColor">
+          STATIC
+        </text>
+        <rect x="80" y="48" width="3.5" height="3.5" fill="currentColor" />
+      </>
+    ),
+  },
+  {
+    id: "type-0000",
+    name: "00:00",
+    node: (
+      <>
+        <text x="50" y="52" textAnchor="middle" fontFamily={DISPLAY} fontSize="24" fontWeight="600" letterSpacing="2" fill="currentColor">
+          00:00
+        </text>
+        <text x="50" y="66" textAnchor="middle" fontFamily={DISPLAY} fontSize="6" fontWeight="500" letterSpacing="4" fill="currentColor" opacity="0.6">
+          AFTER MIDNIGHT
+        </text>
+      </>
+    ),
+  },
+  {
+    id: "type-unseen",
+    name: "UNSEEN",
+    node: (
+      <>
+        <text x="50" y="55" textAnchor="middle" fontFamily={DISPLAY} fontSize="15" fontWeight="500" letterSpacing="6" fill="currentColor">
+          UNSEEN
+        </text>
+        <path d="M20 51H80" stroke="currentColor" strokeWidth="1.4" opacity="0.85" />
+      </>
+    ),
+  }
+);
+
 export function getArtPreset(id: string): ArtPreset | undefined {
   return ART_PRESETS.find((a) => a.id === id);
 }

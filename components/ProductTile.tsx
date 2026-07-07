@@ -1,4 +1,6 @@
 import { Sigil } from "./Wordmark";
+import { GarmentSilhouette } from "./GarmentSilhouette";
+import { ArtGraphic } from "./ArtGraphic";
 import type { Product } from "@/lib/products";
 
 /**
@@ -6,7 +8,15 @@ import type { Product } from "@/lib/products";
  * two-stop gradient from the product's swatch, a noise veil, scanlines, and the
  * sigil watermark. Looks intentional rather than broken, and real photography
  * drops straight into this slot later.
+ *
+ * Products with `typeArt` (the QUIET SIGNALS minimal-type drop) render the
+ * actual tee + typographic design from the art registry instead.
  */
+
+// Chest print zone of the tee silhouette (fractions of the 400×480 garment box)
+// — matches the blank-tee zone in lib/garments.ts.
+const TEE_ZONE = { x: 0.32, y: 0.3, w: 0.36, h: 0.34 };
+
 export function ProductTile({
   product,
   className = "",
@@ -17,6 +27,48 @@ export function ProductTile({
   large?: boolean;
 }) {
   const [a, b] = product.swatch;
+
+  if (product.typeArt) {
+    const { artId, artColor, bodyColor } = product.typeArt;
+    return (
+      <div
+        className={`relative flex items-center justify-center overflow-hidden bg-gradient-to-b from-ash/50 to-pitch ${className}`}
+        aria-hidden="true"
+      >
+        <div
+          className="relative"
+          style={{ aspectRatio: "400 / 480", height: "92%", maxWidth: "100%" }}
+        >
+          <GarmentSilhouette shape="tee" color={bodyColor} className="absolute inset-0" />
+          <div
+            className="absolute flex items-center justify-center"
+            style={{
+              left: `${TEE_ZONE.x * 100}%`,
+              top: `${TEE_ZONE.y * 100}%`,
+              width: `${TEE_ZONE.w * 100}%`,
+              height: `${TEE_ZONE.h * 100}%`,
+            }}
+          >
+            <div style={{ width: "88%", aspectRatio: "1" }}>
+              <ArtGraphic artId={artId} color={artColor} />
+            </div>
+          </div>
+        </div>
+        {/* scanlines keep it in the site's language */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(to bottom, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 4px)",
+          }}
+        />
+        <div className="absolute bottom-2 left-2 font-mono text-[10px] tracking-widest text-bone/40">
+          {product.id.toUpperCase()}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`relative overflow-hidden ${className}`}

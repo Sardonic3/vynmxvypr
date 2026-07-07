@@ -32,6 +32,12 @@ export interface Product {
   /** a short lore tag shown on the product page */
   drop: string;
   soldOut?: boolean;
+  /**
+   * When set, the tile renders the actual garment + typographic design (from
+   * the art registry) instead of the gradient placeholder — used by the
+   * QUIET SIGNALS minimal-type drop.
+   */
+  typeArt?: { artId: string; artColor: string; bodyColor: string };
 }
 
 export const CURRENCY = "USD";
@@ -48,6 +54,92 @@ const APPAREL = ["XS", "S", "M", "L", "XL", "XXL"];
 const ONE = ["OS"];
 
 export const PRODUCTS: Product[] = [
+  // ---- DROP 02 / QUIET SIGNALS — minimal type tees (leads the shop) ----
+  {
+    id: "vx-101",
+    handle: "dead-air-tee",
+    name: "DEAD AIR TEE",
+    category: "tops",
+    price: 7200,
+    tagline: "Nothing, on every channel.",
+    description:
+      "Heavyweight 240gsm cotton, boxed fit. Two words, hairline rules, set wide and low-key across the chest. The loudest thing about it is what it doesn't say.",
+    sizes: APPAREL,
+    swatch: ["#e8e8e6", "#0a0a0b"],
+    drop: "DROP 02 / QUIET SIGNALS",
+    typeArt: { artId: "type-dead-air", artColor: "#e8e8e6", bodyColor: "#0a0a0b" },
+  },
+  {
+    id: "vx-102",
+    handle: "void-tee",
+    name: "VOID. TEE",
+    category: "tops",
+    price: 6800,
+    tagline: "Say less.",
+    description:
+      "One word and a full stop. Center chest, display face, tracked out. Ink-black body, bone print — reads like a closed door.",
+    sizes: APPAREL,
+    swatch: ["#e8e8e6", "#050506"],
+    drop: "DROP 02 / QUIET SIGNALS",
+    typeArt: { artId: "type-void", artColor: "#e8e8e6", bodyColor: "#050506" },
+  },
+  {
+    id: "vx-103",
+    handle: "ghost-tee",
+    name: "GHOST TEE",
+    category: "tops",
+    price: 7200,
+    tagline: "Three exposures. No subject.",
+    description:
+      "The word printed three times, each pass fainter and a hair off-register — a double exposure of something that was never there. Ultraviolet on void.",
+    sizes: APPAREL,
+    swatch: ["#a855f7", "#0a0a0b"],
+    drop: "DROP 02 / QUIET SIGNALS",
+    typeArt: { artId: "type-ghost", artColor: "#a855f7", bodyColor: "#0a0a0b" },
+  },
+  {
+    id: "vx-104",
+    handle: "static-tee",
+    name: "STATIC TEE",
+    category: "tops",
+    price: 6800,
+    tagline: "White noise, worn quiet.",
+    description:
+      "Inverted: bone body, void print. Six letters tracked to a whisper with a single square full stop. The quietest piece in the room.",
+    sizes: APPAREL,
+    swatch: ["#0a0a0b", "#e8e8e6"],
+    drop: "DROP 02 / QUIET SIGNALS",
+    typeArt: { artId: "type-static", artColor: "#0a0a0b", bodyColor: "#e8e8e6" },
+  },
+  {
+    id: "vx-105",
+    handle: "after-midnight-tee",
+    name: "00:00 TEE",
+    category: "tops",
+    price: 7500,
+    tagline: "The hour that isn't.",
+    description:
+      "Digits only, with a microtype caption for those who lean in: AFTER MIDNIGHT. For the version of you that only exists then.",
+    sizes: APPAREL,
+    swatch: ["#e8e8e6", "#0a0a0b"],
+    drop: "DROP 02 / QUIET SIGNALS",
+    typeArt: { artId: "type-0000", artColor: "#e8e8e6", bodyColor: "#0a0a0b" },
+  },
+  {
+    id: "vx-106",
+    handle: "unseen-tee",
+    name: "UNSEEN TEE",
+    category: "tops",
+    price: 7000,
+    tagline: "Read between.",
+    description:
+      "One word, struck through. Printed tonal on ash so it surfaces only at an angle — redacted for everyone who isn't looking.",
+    sizes: APPAREL,
+    swatch: ["#e8e8e6", "#1a1a1d"],
+    drop: "DROP 02 / QUIET SIGNALS",
+    typeArt: { artId: "type-unseen", artColor: "#e8e8e6", bodyColor: "#1a1a1d" },
+  },
+  // ---- DROP 00/01 archive ----
   {
     id: "vx-001",
     handle: "null-signal-tee",

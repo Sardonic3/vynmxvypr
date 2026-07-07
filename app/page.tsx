@@ -28,7 +28,7 @@ export default function HomePage() {
         <div className="mb-10 flex items-end justify-between">
           <div>
             <p className="font-mono text-[11px] tracking-brand text-ultra">
-              DROP 00
+              DROP 02 / QUIET SIGNALS
             </p>
             <h2 className="mt-2 font-display text-4xl font-bold text-bone md:text-6xl">
               LATEST BROADCAST
