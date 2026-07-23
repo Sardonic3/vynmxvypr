@@ -6,8 +6,9 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   /* SIGNAL-LOST label accent (RGB triplet for Tailwind alpha support).
-     VYPR crimson is the default; the brand toggle sets data-brand. */
-  --accent: 215 38 56;
+     VYPR ultraviolet — the house purple — is the default; the brand toggle
+     sets data-brand. */
+  --accent: 168 85 247;
 }
 
 :root[data-brand="vynm"] {
@@ -49,7 +50,7 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #050506;
+  background: #0a0a0b; /* matches the page background */
 }
 ::-webkit-scrollbar-thumb {
   background: #2a2a2f;
@@ -94,6 +95,25 @@ body {
   );
   pointer-events: none;
   z-index: 9997;
+}
+
+/* Click-splash rings spawned by the custom cursor */
+.cursor-splash {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  border: 1.5px solid rgb(var(--accent) / 0.9);
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0.9;
+  animation: cursor-splash 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cursor-splash {
+  to {
+    transform: translate(-50%, -50%) scale(9);
+    opacity: 0;
+  }
 }
 
 /* Chromatic-aberration text shadow used on hover accents */

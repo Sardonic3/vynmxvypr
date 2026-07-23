@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Wordmark } from "./Wordmark";
 import { useCart } from "@/lib/cart";
 import { useBrand, BRANDS, type BrandId } from "@/lib/brand";
@@ -110,22 +111,37 @@ export function Nav() {
         </div>
       </nav>
 
-      {/* mobile drawer */}
-      {menu && (
-        <div className="border-t border-smoke/40 bg-void/95 backdrop-blur-md md:hidden">
-          <div className="flex flex-col px-5 py-4">
-            {LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="border-b border-smoke/20 py-3 font-mono text-xs tracking-widest text-fog"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
+      {/* mobile drawer — smooth height/fade with staggered links */}
+      <AnimatePresence>
+        {menu && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-smoke/40 bg-void/95 backdrop-blur-md md:hidden"
+          >
+            <div className="flex flex-col px-5 py-4">
+              {LINKS.map((link, i) => (
+                <motion.div
+                  key={link.href}
+                  initial={{ opacity: 0, x: -14 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -14 }}
+                  transition={{ delay: 0.05 + i * 0.06, duration: 0.3 }}
+                >
+                  <Link
+                    href={link.href}
+                    className="block border-b border-smoke/20 py-3 font-mono text-xs tracking-widest text-fog transition-colors hover:text-accent"
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

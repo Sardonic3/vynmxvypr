@@ -8,6 +8,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Cursor } from "@/components/Cursor";
 import { CartDrawer } from "@/components/CartDrawer";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 const mono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
@@ -76,6 +77,7 @@ export default function RootLayout({
           <CurrencyProvider>
             <CartProvider>
             <Cursor />
+            <ScrollProgress />
             <Nav />
             <CartDrawer />
             <main className="relative">{children}</main>

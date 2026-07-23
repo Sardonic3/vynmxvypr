@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * A custom cursor: a small ring that lags slightly behind a hard dot, warping
- * larger over interactive elements. Disabled on touch / coarse pointers and
- * when the user prefers reduced motion.
+ * larger over interactive elements, with a splash ripple on every click.
+ * Disabled on touch / coarse pointers and when the user prefers reduced
+ * motion.
  */
 export function Cursor() {
   const ring = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLDivElement>(null);
+  const splashLayer = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [hot, setHot] = useState(false);
 
@@ -44,10 +46,27 @@ export function Cursor() {
       raf = requestAnimationFrame(loop);
     };
 
+    // Splash: expanding rings burst from the click point, then clean up.
+    const splash = (e: MouseEvent) => {
+      const layer = splashLayer.current;
+      if (!layer) return;
+      for (let i = 0; i < 3; i++) {
+        const r = document.createElement("div");
+        r.className = "cursor-splash";
+        r.style.left = `${e.clientX}px`;
+        r.style.top = `${e.clientY}px`;
+        r.style.animationDelay = `${i * 70}ms`;
+        layer.appendChild(r);
+        setTimeout(() => r.remove(), 700 + i * 70);
+      }
+    };
+
     window.addEventListener("mousemove", move);
+    window.addEventListener("mousedown", splash);
     raf = requestAnimationFrame(loop);
     return () => {
       window.removeEventListener("mousemove", move);
+      window.removeEventListener("mousedown", splash);
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -68,6 +87,11 @@ export function Cursor() {
       <div
         ref={dot}
         className="pointer-events-none fixed left-0 top-0 z-[9999] h-1.5 w-1.5 rounded-full bg-acid"
+      />
+      <div
+        ref={splashLayer}
+        className="pointer-events-none fixed inset-0 z-[9999]"
+        aria-hidden="true"
       />
     </>
   );

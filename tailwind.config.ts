@@ -47,6 +47,10 @@ const config: Config = {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
+        "marquee-reverse": {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0)" },
+        },
         "pulse-glow": {
           "0%, 100%": { opacity: "0.4" },
           "50%": { opacity: "1" },
@@ -61,6 +65,7 @@ const config: Config = {
         flicker: "flicker 4s linear infinite",
         "glitch-shift": "glitch-shift 0.4s steps(2) infinite",
         marquee: "marquee 28s linear infinite",
+        "marquee-reverse": "marquee-reverse 36s linear infinite",
         "pulse-glow": "pulse-glow 3s ease-in-out infinite",
         drift: "drift 24s ease-in-out infinite",
       },

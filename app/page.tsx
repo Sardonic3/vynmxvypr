@@ -4,6 +4,8 @@ import { Marquee } from "@/components/Marquee";
 import { BuildPreview } from "@/components/BuildPreview";
 import { ArtGraphic } from "@/components/ArtGraphic";
 import { FeaturedRail, TrendingRail } from "@/components/BrandRails";
+import { ArchiveRail } from "@/components/ArchiveRail";
+import { Story } from "@/components/Story";
 import { CATEGORIES } from "@/lib/products";
 
 const COMING_SOON = [
@@ -48,6 +50,12 @@ export default function HomePage() {
 
       {/* Trending — 3 rotating slots per label, infinite rail */}
       <TrendingRail />
+
+      {/* Storytelling — scroll-driven chapters over a generated signal field */}
+      <Story />
+
+      {/* The full glyph archive — infinite counter-scrolling rail */}
+      <ArchiveRail />
 
       {/* Categories */}
       <section className="border-t border-smoke/40 bg-pitch">

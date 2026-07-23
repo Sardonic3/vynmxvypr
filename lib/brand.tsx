@@ -5,8 +5,9 @@
  *
  * SIGNAL-LOST is the house/site brand; VYPR and VYNM are the two apparel
  * labels under it (per the project handoff brief — this is locked):
- *   VYPR — menswear, "The Strike", crimson  #D72638
- *   VYNM — womenswear, "The Lure",  acid    #B6FF4D
+ *   VYPR — menswear, "The Strike" — ultraviolet #a855f7 (the original
+ *          SIGNAL-LOST purple; owner retired the earlier crimson)
+ *   VYNM — womenswear, "The Lure" — acid #B6FF4D
  *
  * One unified shell with an in-site toggle: switching labels recolors the
  * whole site (via the `--accent` CSS variable / `data-brand` attribute set
@@ -42,7 +43,7 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
     id: "vypr",
     label: "VYPR",
     epithet: "THE STRIKE",
-    accent: "#D72638",
+    accent: "#a855f7",
     heroTag: "VYPR / THE STRIKE — LIVE NOW",
     blurb:
       "Menswear from the SIGNAL-LOST family. Serpent-led ink, embroidery-first, cut for the strike. Real over flashy.",
