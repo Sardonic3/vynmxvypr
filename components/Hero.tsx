@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { GlitchText } from "./GlitchText";
+import { useBrand } from "@/lib/brand";
 
 export function Hero() {
+  const { config } = useBrand();
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden">
       {/* animated psychedelic background field */}
       <div className="pointer-events-none absolute inset-0">
         <div
           className="absolute -left-1/4 top-0 h-[80vh] w-[80vh] animate-drift rounded-full opacity-40 blur-[120px]"
-          style={{ background: "radial-gradient(circle, #a855f7 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)" }}
         />
         <div
           className="absolute -right-1/4 bottom-0 h-[70vh] w-[70vh] animate-drift rounded-full opacity-30 blur-[120px]"
@@ -28,9 +30,9 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="mb-6 font-mono text-[11px] tracking-brand text-ultra"
+          className="mb-6 font-mono text-[11px] tracking-brand text-accent"
         >
-          DROP 00 / GHOST FREQUENCY — LIVE NOW
+          {config.heroTag}
         </motion.p>
 
         <h1 className="font-display text-[clamp(3rem,13vw,11rem)] font-bold leading-[0.85] text-bone">
@@ -56,7 +58,7 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.25 }}
             className="block"
           >
-            <GlitchText text="SIGNAL-LOST" className="text-ultra" />
+            <GlitchText text="SIGNAL-LOST" className="text-accent" />
           </motion.span>
         </h1>
 
@@ -67,8 +69,7 @@ export function Hero() {
           className="mt-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
         >
           <p className="max-w-[38ch] font-mono text-xs leading-relaxed text-fog">
-            A dark, tech-forward apparel label. Hand-screened, limited, and
-            broadcast on frequencies that were never meant to be found.
+            {config.blurb}
           </p>
           <div className="flex gap-3">
             <Link
@@ -79,7 +80,7 @@ export function Hero() {
             </Link>
             <Link
               href="/about"
-              className="border border-smoke px-8 py-4 font-mono text-xs tracking-widest text-bone transition-colors hover:border-ultra hover:text-ultra"
+              className="border border-smoke px-8 py-4 font-mono text-xs tracking-widest text-bone transition-colors hover:border-accent hover:text-accent"
             >
               THE TRANSMISSION
             </Link>

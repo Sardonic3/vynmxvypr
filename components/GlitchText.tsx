@@ -54,7 +54,7 @@ export function GlitchText({
 
   return (
     <Tag className={`relative inline-block ${className}`} data-text={text}>
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 translate-x-[1px] text-ultra opacity-70 mix-blend-screen select-none">
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 translate-x-[1px] text-accent opacity-70 mix-blend-screen select-none">
         {display}
       </span>
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-[1px] text-cyan opacity-70 mix-blend-screen select-none">

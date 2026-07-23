@@ -1,6 +1,19 @@
-# VYNMXVYPR
+# SIGNAL-LOST (VYNM × VYPR)
 
-**Apparel for the signal-lost.** A dark, tech-forward streetwear label — full e-commerce storefront built with Next.js, React, TypeScript, and Tailwind CSS.
+**One house, two labels.** SIGNAL-LOST is the site/experience brand over two
+apparel labels — **VYPR** (menswear, "The Strike", crimson `#D72638`) and
+**VYNM** (womenswear, "The Lure", acid `#B6FF4D`). Full e-commerce storefront
+built with Next.js, React, TypeScript, and Tailwind CSS.
+
+**Brand architecture (locked, per the handoff brief):** unified shell with an
+in-site VYPR↔VYNM toggle (`lib/brand.tsx`) that recolors the whole site via the
+`--accent` CSS variable, swaps hero copy, and re-scopes the product set +
+trending rail. Drop architecture: ranges **REBEL / MOLT / APEX** as shop filter
+tabs; series SCRAWL/MURAL/SKIN/NOCTURNE (+ OMEN/HEX/MIRAGE coming soon); print
+methods Embroidery/Puff Print/DTG/AOP. Every product carries `img: null` —
+set a path and real photography renders automatically; placeholders never ship
+to a public launch. Checkout is a marked **WIRE POINT** (`lib/checkout.ts`),
+leaning Razorpay + CSV order export once the gateway is decided.
 
 Dark / psychedelic / eerie aesthetic: film grain, scanlines, glitch typography, a custom cursor, and generated "distortion" product tiles (no external image assets required).
 

@@ -28,6 +28,25 @@ export function ProductTile({
 }) {
   const [a, b] = product.swatch;
 
+  // Real photography wins over any generated placeholder: set `img` on the
+  // product and it renders here automatically (see the handoff brief — all
+  // placeholders ship as img: null and never go to a public launch).
+  if (product.img) {
+    return (
+      <div className={`relative overflow-hidden ${className}`} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={product.img}
+          alt=""
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute bottom-2 left-2 font-mono text-[10px] tracking-widest text-bone/40">
+          {product.id.toUpperCase()}
+        </div>
+      </div>
+    );
+  }
+
   if (product.typeArt) {
     const { artId, artColor, bodyColor } = product.typeArt;
     return (

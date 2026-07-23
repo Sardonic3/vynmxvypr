@@ -29,7 +29,7 @@ export function AddToCart({ product }: { product: Product }) {
               SIZE
             </span>
             {!size && (
-              <span className="font-mono text-[10px] tracking-widest text-ultra">
+              <span className="font-mono text-[10px] tracking-widest text-accent">
                 SELECT ↓
               </span>
             )}
@@ -41,7 +41,7 @@ export function AddToCart({ product }: { product: Product }) {
                 onClick={() => setSize(s)}
                 className={`min-w-[3rem] border px-3 py-2 font-mono text-[11px] tracking-widest transition-colors ${
                   size === s
-                    ? "border-ultra bg-ultra/10 text-ultra"
+                    ? "border-accent bg-accent/10 text-accent"
                     : "border-smoke/50 text-bone hover:border-bone"
                 }`}
               >
@@ -60,7 +60,7 @@ export function AddToCart({ product }: { product: Product }) {
             ? "cursor-not-allowed border border-smoke/50 text-fog/40"
             : pulse
               ? "bg-acid text-pitch"
-              : "bg-bone text-pitch hover:bg-ultra"
+              : "bg-bone text-pitch hover:bg-accent"
         }`}
       >
         {disabled

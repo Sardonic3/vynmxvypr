@@ -47,13 +47,13 @@ export function Wordmark({
     <Link
       href="/"
       className={`group inline-flex items-center gap-3 ${className}`}
-      aria-label="VYNMXVYPR — home"
+      aria-label="SIGNAL-LOST — home"
     >
       {withSigil && (
-        <Sigil className="h-6 w-6 text-bone transition-colors duration-300 group-hover:text-ultra" />
+        <Sigil className="h-6 w-6 text-bone transition-colors duration-300 group-hover:text-accent" />
       )}
       <span className="font-mono text-sm font-semibold tracking-brand text-bone transition-all duration-300 group-hover:chroma">
-        VYNMXVYPR
+        SIGNAL-LOST
       </span>
     </Link>
   );

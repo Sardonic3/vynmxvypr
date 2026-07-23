@@ -11,7 +11,7 @@ export default function BuildPage() {
   return (
     <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-32 md:px-8">
       <header className="mb-12">
-        <p className="font-mono text-[11px] tracking-brand text-ultra">THE STUDIO</p>
+        <p className="font-mono text-[11px] tracking-brand text-accent">THE STUDIO</p>
         <h1 className="mt-2 font-display text-5xl font-bold text-bone md:text-7xl">
           BUILD YOUR OWN
         </h1>

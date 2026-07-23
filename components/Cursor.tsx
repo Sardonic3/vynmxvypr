@@ -60,7 +60,7 @@ export function Cursor() {
         ref={ring}
         className={`pointer-events-none fixed left-0 top-0 z-[9999] rounded-full border transition-[width,height,border-color,opacity] duration-200 ${
           hot
-            ? "h-10 w-10 border-ultra opacity-100"
+            ? "h-10 w-10 border-accent opacity-100"
             : "h-7 w-7 border-fog opacity-70"
         }`}
         style={{ mixBlendMode: "difference" }}

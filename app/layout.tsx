@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { CurrencyProvider } from "@/lib/currency";
+import { BrandProvider } from "@/lib/brand";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Cursor } from "@/components/Cursor";
@@ -25,22 +26,23 @@ const display = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL("https://vynmxvypr.example"),
   title: {
-    default: "VYNMXVYPR — Apparel for the signal-lost",
-    template: "%s — VYNMXVYPR",
+    default: "SIGNAL-LOST — VYPR × VYNM",
+    template: "%s — SIGNAL-LOST",
   },
   description:
-    "VYNMXVYPR is a dark, tech-forward streetwear label. Limited apparel drops screened by hand and broadcast on lost frequencies.",
+    "SIGNAL-LOST is the house over two apparel labels — VYPR (menswear, The Strike) and VYNM (womenswear, The Lure). Dark ink, serpent-led, screened and stitched in limited drops.",
   keywords: [
-    "VYNMXVYPR",
+    "SIGNAL-LOST",
+    "VYPR",
+    "VYNM",
     "dark streetwear",
-    "techwear",
-    "psychedelic apparel",
+    "ink tattoo apparel",
     "limited drops",
   ],
   openGraph: {
-    title: "VYNMXVYPR — Apparel for the signal-lost",
+    title: "SIGNAL-LOST — VYPR × VYNM",
     description:
-      "Dark, tech-forward streetwear. Limited drops on lost frequencies.",
+      "One house, two labels. Dark ink streetwear in limited drops.",
     type: "website",
   },
   icons: {
@@ -70,15 +72,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${mono.variable} ${display.variable}`}>
       <body className="grain scanlines vignette min-h-screen bg-void text-bone">
-        <CurrencyProvider>
-          <CartProvider>
+        <BrandProvider>
+          <CurrencyProvider>
+            <CartProvider>
             <Cursor />
             <Nav />
             <CartDrawer />
             <main className="relative">{children}</main>
             <Footer />
-          </CartProvider>
-        </CurrencyProvider>
+            </CartProvider>
+          </CurrencyProvider>
+        </BrandProvider>
       </body>
     </html>
   );

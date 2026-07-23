@@ -7,7 +7,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/shop/${product.handle}`}
-      className="group relative block border border-smoke/40 bg-pitch/40 transition-colors duration-300 hover:border-ultra"
+      className="group relative block border border-smoke/40 bg-pitch/40 transition-colors duration-300 hover:border-accent"
     >
       <div className="relative aspect-[4/5] overflow-hidden">
         <ProductTile
@@ -33,7 +33,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
       <div className="flex items-start justify-between gap-3 p-4">
         <div>
-          <h3 className="font-mono text-xs font-semibold tracking-widest text-bone transition-colors group-hover:text-ultra">
+          <h3 className="font-mono text-xs font-semibold tracking-widest text-bone transition-colors group-hover:text-accent">
             {product.name}
           </h3>
           <p className="mt-1 font-mono text-[10px] tracking-wide text-fog">

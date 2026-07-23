@@ -5,6 +5,14 @@
 :root {
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-display: "Space Grotesk", system-ui, sans-serif;
+  /* SIGNAL-LOST label accent (RGB triplet for Tailwind alpha support).
+     VYPR crimson is the default; the brand toggle sets data-brand. */
+  --accent: 215 38 56;
+}
+
+:root[data-brand="vynm"] {
+  /* VYNM acid green */
+  --accent: 182 255 77;
 }
 
 * {
@@ -32,7 +40,7 @@ body {
 }
 
 ::selection {
-  background: #a855f7;
+  background: rgb(var(--accent));
   color: #050506;
 }
 
@@ -47,7 +55,7 @@ body {
   background: #2a2a2f;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a855f7;
+  background: rgb(var(--accent));
 }
 
 /* ---- Film grain overlay ---- */

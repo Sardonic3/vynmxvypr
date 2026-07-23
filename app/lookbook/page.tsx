@@ -30,7 +30,7 @@ export default function LookbookPage() {
   return (
     <div className="pt-32">
       <header className="mx-auto max-w-[1400px] px-5 pb-12 md:px-8">
-        <p className="font-mono text-[11px] tracking-brand text-ultra">
+        <p className="font-mono text-[11px] tracking-brand text-accent">
           EDITORIAL
         </p>
         <h1 className="mt-2 font-display text-5xl font-bold leading-none text-bone md:text-8xl">
@@ -59,7 +59,7 @@ export default function LookbookPage() {
                   <p className="font-mono text-[11px] tracking-widest text-bone">
                     {p.name}
                   </p>
-                  <p className="font-mono text-[10px] tracking-widest text-ultra">
+                  <p className="font-mono text-[10px] tracking-widest text-accent">
                     VIEW ▸
                   </p>
                 </div>
@@ -76,7 +76,7 @@ export default function LookbookPage() {
           </h2>
           <Link
             href="/shop"
-            className="mt-8 inline-block bg-bone px-8 py-4 font-mono text-xs font-semibold tracking-widest text-pitch transition-colors hover:bg-ultra"
+            className="mt-8 inline-block bg-bone px-8 py-4 font-mono text-xs font-semibold tracking-widest text-pitch transition-colors hover:bg-accent"
           >
             ENTER SHOP ▸
           </Link>

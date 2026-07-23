@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Wordmark } from "./Wordmark";
 import { useCart } from "@/lib/cart";
+import { useBrand, BRANDS, type BrandId } from "@/lib/brand";
 
 const LINKS = [
   { href: "/shop", label: "SHOP" },
@@ -12,6 +13,32 @@ const LINKS = [
   { href: "/lookbook", label: "LOOKBOOK" },
   { href: "/about", label: "TRANSMISSION" },
 ];
+
+function BrandToggle({ compact = false }: { compact?: boolean }) {
+  const { brand, setBrand } = useBrand();
+  return (
+    <div
+      className={`flex border border-smoke/50 ${compact ? "" : "mr-2"}`}
+      role="group"
+      aria-label="Switch label"
+    >
+      {(Object.keys(BRANDS) as BrandId[]).map((id) => (
+        <button
+          key={id}
+          onClick={() => setBrand(id)}
+          aria-pressed={brand === id}
+          className={`px-3 py-1.5 font-mono text-[10px] tracking-widest transition-colors ${
+            brand === id
+              ? "bg-accent text-pitch"
+              : "text-fog hover:text-bone"
+          }`}
+        >
+          {BRANDS[id].label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function Nav() {
   const { count, setOpen } = useCart();
@@ -42,13 +69,14 @@ export function Nav() {
         <Wordmark />
 
         <div className="hidden items-center gap-8 md:flex">
+          <BrandToggle />
           {LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={`font-mono text-[11px] tracking-widest transition-colors ${
                 pathname.startsWith(link.href)
-                  ? "text-ultra"
+                  ? "text-accent"
                   : "text-fog hover:text-bone"
               }`}
             >
@@ -57,14 +85,15 @@ export function Nav() {
           ))}
           <button
             onClick={() => setOpen(true)}
-            className="font-mono text-[11px] tracking-widest text-bone transition-colors hover:text-ultra"
+            className="font-mono text-[11px] tracking-widest text-bone transition-colors hover:text-accent"
           >
             CART [{count}]
           </button>
         </div>
 
         {/* mobile */}
-        <div className="flex items-center gap-5 md:hidden">
+        <div className="flex items-center gap-4 md:hidden">
+          <BrandToggle compact />
           <button
             onClick={() => setOpen(true)}
             className="font-mono text-[11px] tracking-widest text-bone"

@@ -41,12 +41,12 @@ export default function AboutPage() {
         <div className="pointer-events-none absolute inset-0">
           <div
             className="absolute left-1/2 top-0 h-[60vh] w-[60vh] -translate-x-1/2 animate-drift rounded-full opacity-25 blur-[120px]"
-            style={{ background: "radial-gradient(circle, #a855f7 0%, transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)" }}
           />
         </div>
         <div className="relative mx-auto max-w-[1400px] px-5 pb-16 text-center md:px-8">
-          <Sigil className="mx-auto mb-8 h-16 w-16 animate-pulse-glow text-ultra" />
-          <p className="font-mono text-[11px] tracking-brand text-ultra">
+          <Sigil className="mx-auto mb-8 h-16 w-16 animate-pulse-glow text-accent" />
+          <p className="font-mono text-[11px] tracking-brand text-accent">
             THE TRANSMISSION
           </p>
           <h1 className="mt-4 font-display text-5xl font-bold leading-none text-bone md:text-8xl">
@@ -91,7 +91,7 @@ export default function AboutPage() {
           <div className="grid gap-px overflow-hidden border border-smoke/40 bg-smoke/40 md:grid-cols-2">
             {TENETS.map((t) => (
               <div key={t.n} className="bg-void p-8 md:p-10">
-                <span className="font-mono text-[11px] tracking-brand text-ultra">
+                <span className="font-mono text-[11px] tracking-brand text-accent">
                   {t.n}
                 </span>
                 <h3 className="mt-4 font-display text-2xl font-bold text-bone">
@@ -118,7 +118,7 @@ export default function AboutPage() {
           </p>
           <Link
             href="/shop"
-            className="mt-8 inline-block bg-bone px-8 py-4 font-mono text-xs font-semibold tracking-widest text-pitch transition-colors hover:bg-ultra"
+            className="mt-8 inline-block bg-bone px-8 py-4 font-mono text-xs font-semibold tracking-widest text-pitch transition-colors hover:bg-accent"
           >
             ENTER SHOP ▸
           </Link>

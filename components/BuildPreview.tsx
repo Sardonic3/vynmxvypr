@@ -60,18 +60,18 @@ export function BuildPreview({
           top: `${z.y * 100}%`,
           width: `${z.w * 100}%`,
           height: `${z.h * 100}%`,
-          border: showZoneOutline ? "1px dashed rgba(168,85,247,0.5)" : undefined,
+          border: showZoneOutline ? "1px dashed rgb(var(--accent) / 0.5)" : undefined,
         }}
       >
         {showCenterGuide && (
           <>
             <div
               className="pointer-events-none absolute inset-y-0 left-1/2 w-px"
-              style={{ background: "rgba(168,85,247,0.55)" }}
+              style={{ background: "rgb(var(--accent) / 0.55)" }}
             />
             <div
               className="pointer-events-none absolute inset-x-0 top-1/2 h-px"
-              style={{ background: "rgba(168,85,247,0.55)" }}
+              style={{ background: "rgb(var(--accent) / 0.55)" }}
             />
           </>
         )}

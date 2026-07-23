@@ -16,8 +16,10 @@ const config: Config = {
         smoke: "#2a2a2f",
         bone: "#e8e8e6",
         fog: "#8a8a90",
+        // Label accent — recolors with the VYPR/VYNM toggle (see globals.css)
+        accent: "rgb(var(--accent) / <alpha-value>)",
         // Psychedelic / eerie accents
-        ultra: "#a855f7", // ultraviolet — primary accent
+        ultra: "#a855f7", // ultraviolet — psychedelic pop
         acid: "#7cff5a", // acid green — secondary pop
         blood: "#8b1a1a", // muted blood red
         cyan: "#22d3ee", // signal cyan (chromatic aberration ghost)

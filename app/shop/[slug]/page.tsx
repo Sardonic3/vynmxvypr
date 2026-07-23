@@ -37,7 +37,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-28 md:px-8">
       <Link
         href="/shop"
-        className="mb-8 inline-block font-mono text-[11px] tracking-widest text-fog transition-colors hover:text-ultra"
+        className="mb-8 inline-block font-mono text-[11px] tracking-widest text-fog transition-colors hover:text-accent"
       >
         ◂ BACK TO SHOP
       </Link>
@@ -62,7 +62,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
 
         {/* Detail */}
         <div className="md:sticky md:top-28 md:self-start">
-          <p className="font-mono text-[11px] tracking-brand text-ultra">
+          <p className="font-mono text-[11px] tracking-brand text-accent">
             {product.drop}
           </p>
           <h1 className="mt-3 font-display text-4xl font-bold leading-none text-bone md:text-6xl">
@@ -75,6 +75,22 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             <span className="font-mono text-[10px] tracking-widest text-fog/50">
               {product.category.toUpperCase()}
             </span>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {[
+              product.brand.toUpperCase(),
+              `RANGE ${product.range.toUpperCase()}`,
+              `SERIES ${product.series}`,
+              product.method.toUpperCase(),
+            ].map((badge) => (
+              <span
+                key={badge}
+                className="border border-smoke/50 px-2 py-1 font-mono text-[9px] tracking-widest text-fog"
+              >
+                {badge}
+              </span>
+            ))}
           </div>
 
           <p className="mt-8 max-w-[46ch] font-mono text-xs leading-relaxed text-fog">

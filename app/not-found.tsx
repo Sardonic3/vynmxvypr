@@ -17,7 +17,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-8 border border-smoke px-8 py-4 font-mono text-xs tracking-widest text-bone transition-colors hover:border-ultra hover:text-ultra"
+        className="mt-8 border border-smoke px-8 py-4 font-mono text-xs tracking-widest text-bone transition-colors hover:border-accent hover:text-accent"
       >
         RETURN TO SIGNAL ▸
       </Link>

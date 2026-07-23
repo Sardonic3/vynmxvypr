@@ -219,7 +219,7 @@ export function Builder() {
                   onClick={() => setD((prev) => ({ ...prev, garmentId: g.id }))}
                   className={`flex flex-col items-center border p-2 transition-colors ${
                     active
-                      ? "border-ultra bg-ultra/10"
+                      ? "border-accent bg-accent/10"
                       : "border-smoke/40 hover:border-bone/60"
                   }`}
                   aria-pressed={active}
@@ -259,7 +259,7 @@ export function Builder() {
                 onClick={() => setD((prev) => ({ ...prev, size: s }))}
                 className={`min-w-[3rem] border px-3 py-2 font-mono text-[11px] tracking-widest transition-colors ${
                   d.size === s
-                    ? "border-ultra bg-ultra/10 text-ultra"
+                    ? "border-accent bg-accent/10 text-accent"
                     : "border-smoke/50 text-bone hover:border-bone"
                 }`}
               >
@@ -276,7 +276,7 @@ export function Builder() {
               onClick={() => setD((prev) => ({ ...prev, artId: null }))}
               className={`flex aspect-square items-center justify-center border font-mono text-[9px] tracking-widest transition-colors ${
                 d.artId === null
-                  ? "border-ultra bg-ultra/10 text-ultra"
+                  ? "border-accent bg-accent/10 text-accent"
                   : "border-smoke/40 text-fog hover:border-bone/60"
               }`}
             >
@@ -290,7 +290,7 @@ export function Builder() {
                   onClick={() => setD((prev) => ({ ...prev, artId: a.id }))}
                   title={a.name}
                   className={`flex aspect-square items-center justify-center border p-2 transition-colors ${
-                    active ? "border-ultra bg-ultra/10" : "border-smoke/40 hover:border-bone/60"
+                    active ? "border-accent bg-accent/10" : "border-smoke/40 hover:border-bone/60"
                   }`}
                   aria-pressed={active}
                 >
@@ -354,7 +354,7 @@ export function Builder() {
                   <div className="flex flex-col gap-2">
                     <button
                       onClick={() => setD((p) => ({ ...p, x: 0.5, y: 0.5 }))}
-                      className="border border-smoke/50 px-3 py-2 font-mono text-[10px] tracking-widest text-bone transition-colors hover:border-ultra hover:text-ultra"
+                      className="border border-smoke/50 px-3 py-2 font-mono text-[10px] tracking-widest text-bone transition-colors hover:border-accent hover:text-accent"
                     >
                       CENTER ⊕
                     </button>
@@ -362,7 +362,7 @@ export function Builder() {
                       onClick={() =>
                         setD((prev) => ({ ...prev, x: 0.5, y: 0.5, scale: 0.7, rotation: 0 }))
                       }
-                      className="font-mono text-[10px] tracking-widest text-fog transition-colors hover:text-ultra"
+                      className="font-mono text-[10px] tracking-widest text-fog transition-colors hover:text-accent"
                     >
                       RESET ↺
                     </button>
@@ -388,7 +388,7 @@ export function Builder() {
             )}
             <div className="flex justify-between border-t border-smoke/30 pt-2 text-sm">
               <dt className="text-bone">UNIT</dt>
-              <dd className="text-ultra">{format(unitDisplay)}</dd>
+              <dd className="text-accent">{format(unitDisplay)}</dd>
             </div>
           </dl>
 
@@ -400,7 +400,7 @@ export function Builder() {
                 ? "cursor-not-allowed border border-smoke/50 text-fog/40"
                 : pulse
                   ? "bg-acid text-pitch"
-                  : "bg-bone text-pitch hover:bg-ultra"
+                  : "bg-bone text-pitch hover:bg-accent"
             }`}
           >
             {!d.size ? "SELECT A SIZE" : pulse ? "ADDED ✓" : "ADD BUILD TO CART ▸"}
@@ -447,7 +447,7 @@ function Swatch({
       onClick={onClick}
       aria-pressed={active}
       className={`h-9 w-9 border transition-transform ${
-        active ? "border-ultra ring-1 ring-ultra" : "border-smoke/50 hover:scale-110"
+        active ? "border-accent ring-1 ring-accent" : "border-smoke/50 hover:scale-110"
       }`}
       style={{ backgroundColor: color }}
       title={color}
@@ -468,7 +468,7 @@ function NudgeBtn({
     <button
       onClick={onClick}
       title={title}
-      className="flex h-9 w-9 items-center justify-center border border-smoke/50 font-mono text-[10px] text-bone transition-colors hover:border-ultra hover:text-ultra"
+      className="flex h-9 w-9 items-center justify-center border border-smoke/50 font-mono text-[10px] text-bone transition-colors hover:border-accent hover:text-accent"
     >
       {label}
     </button>
@@ -506,7 +506,7 @@ function SliderRow({
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
         className="w-full"
-        style={{ accentColor: "#a855f7" }}
+        style={{ accentColor: "rgb(var(--accent))" }}
       />
     </div>
   );

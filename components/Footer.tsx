@@ -8,14 +8,14 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
-              <Sigil className="h-8 w-8 text-ultra" />
+              <Sigil className="h-8 w-8 text-accent" />
               <span className="font-mono text-sm tracking-brand text-bone">
-                VYNMXVYPR
+                SIGNAL-LOST
               </span>
             </div>
             <p className="mt-4 max-w-[34ch] font-mono text-[11px] leading-relaxed text-fog">
-              Apparel for the signal-lost. Dark technical wear, screened by hand,
-              broadcast in limited frequencies.
+              One house, two labels — VYPR (The Strike) and VYNM (The Lure).
+              Dark ink, screened and stitched, broadcast in limited frequencies.
             </p>
           </div>
 
@@ -33,7 +33,7 @@ export function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="font-mono text-[11px] tracking-widest text-bone/70 transition-colors hover:text-ultra"
+                    className="font-mono text-[11px] tracking-widest text-bone/70 transition-colors hover:text-accent"
                   >
                     {l.label}
                   </Link>
@@ -58,7 +58,7 @@ export function Footer() {
               />
               <button
                 type="submit"
-                className="border-l border-smoke/50 px-3 font-mono text-[11px] tracking-widest text-ultra transition-colors hover:bg-ultra hover:text-pitch"
+                className="border-l border-smoke/50 px-3 font-mono text-[11px] tracking-widest text-accent transition-colors hover:bg-accent hover:text-pitch"
               >
                 ▸
               </button>
@@ -68,7 +68,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-smoke/30 pt-6 md:flex-row md:items-center">
           <span className="font-mono text-[10px] tracking-widest text-fog/50">
-            © {new Date().getFullYear()} VYNMXVYPR — ALL FREQUENCIES RESERVED
+            © {new Date().getFullYear()} SIGNAL-LOST — ALL FREQUENCIES RESERVED
           </span>
           <span className="font-mono text-[10px] tracking-widest text-fog/50">
             NO CARRIER · NO RETURN

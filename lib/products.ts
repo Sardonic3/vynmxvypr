@@ -9,6 +9,21 @@
 
 export type Category = "tops" | "outerwear" | "headwear" | "accessories";
 
+/** SIGNAL-LOST label the piece belongs to (see lib/brand.tsx). */
+export type Brand = "vypr" | "vynm";
+
+/** Drop architecture — ranges are the shop's primary filter tabs. */
+export type Range = "rebel" | "molt" | "apex";
+
+export const RANGES: { id: Range; label: string }[] = [
+  { id: "rebel", label: "REBEL" },
+  { id: "molt", label: "MOLT" },
+  { id: "apex", label: "APEX" },
+];
+
+/** Print/make methods surfaced on product pages. */
+export type Method = "Embroidery" | "Puff Print" | "DTG" | "AOP";
+
 export const CATEGORIES: { id: Category; label: string; blurb: string }[] = [
   { id: "tops", label: "Tops", blurb: "Base signals — tees, longsleeves, hoods." },
   { id: "outerwear", label: "Outerwear", blurb: "Shells for the static." },
@@ -18,6 +33,20 @@ export const CATEGORIES: { id: Category; label: string; blurb: string }[] = [
 
 export interface Product {
   id: string;
+  /** which label carries it — VYPR (menswear) or VYNM (womenswear) */
+  brand: Brand;
+  /** drop range — REBEL / MOLT / APEX */
+  range: Range;
+  /** design series (SCRAWL, MURAL, SKIN, NOCTURNE, OMEN, HEX, MIRAGE) */
+  series: string;
+  /** print/make method */
+  method: Method;
+  /**
+   * Real product photography. All placeholders ship as `null` — set a path
+   * and the image renders automatically (placeholders never go to a public
+   * launch; the generated tiles are build-time stand-ins only).
+   */
+  img: string | null;
   handle: string;
   name: string;
   category: Category;
@@ -57,6 +86,11 @@ export const PRODUCTS: Product[] = [
   // ---- DROP 02 / QUIET SIGNALS — minimal type tees (leads the shop) ----
   {
     id: "vx-101",
+    brand: "vypr",
+    range: "apex",
+    series: "SCRAWL",
+    method: "Puff Print",
+    img: null,
     handle: "dead-air-tee",
     name: "DEAD AIR TEE",
     category: "tops",
@@ -71,6 +105,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-102",
+    brand: "vynm",
+    range: "apex",
+    series: "SCRAWL",
+    method: "DTG",
+    img: null,
     handle: "void-tee",
     name: "VOID. TEE",
     category: "tops",
@@ -85,6 +124,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-103",
+    brand: "vynm",
+    range: "molt",
+    series: "SCRAWL",
+    method: "DTG",
+    img: null,
     handle: "ghost-tee",
     name: "GHOST TEE",
     category: "tops",
@@ -99,6 +143,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-104",
+    brand: "vypr",
+    range: "apex",
+    series: "SCRAWL",
+    method: "Puff Print",
+    img: null,
     handle: "static-tee",
     name: "STATIC TEE",
     category: "tops",
@@ -113,6 +162,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-105",
+    brand: "vypr",
+    range: "molt",
+    series: "SCRAWL",
+    method: "DTG",
+    img: null,
     handle: "after-midnight-tee",
     name: "00:00 TEE",
     category: "tops",
@@ -127,6 +181,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-106",
+    brand: "vynm",
+    range: "molt",
+    series: "SCRAWL",
+    method: "Embroidery",
+    img: null,
     handle: "unseen-tee",
     name: "UNSEEN TEE",
     category: "tops",
@@ -142,6 +201,11 @@ export const PRODUCTS: Product[] = [
   // ---- DROP 00/01 archive ----
   {
     id: "vx-001",
+    brand: "vypr",
+    range: "rebel",
+    series: "MURAL",
+    method: "DTG",
+    img: null,
     handle: "null-signal-tee",
     name: "NULL SIGNAL TEE",
     category: "tops",
@@ -155,6 +219,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-002",
+    brand: "vypr",
+    range: "rebel",
+    series: "NOCTURNE",
+    method: "Embroidery",
+    img: null,
     handle: "static-hood",
     name: "STATIC HOOD",
     category: "tops",
@@ -168,6 +237,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-003",
+    brand: "vynm",
+    range: "rebel",
+    series: "SKIN",
+    method: "DTG",
+    img: null,
     handle: "revenant-longsleeve",
     name: "REVENANT LONGSLEEVE",
     category: "tops",
@@ -181,6 +255,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-004",
+    brand: "vypr",
+    range: "apex",
+    series: "NOCTURNE",
+    method: "AOP",
+    img: null,
     handle: "dead-channel-shell",
     name: "DEAD CHANNEL SHELL",
     category: "outerwear",
@@ -194,6 +273,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-005",
+    brand: "vypr",
+    range: "molt",
+    series: "NOCTURNE",
+    method: "Embroidery",
+    img: null,
     handle: "interference-vest",
     name: "INTERFERENCE VEST",
     category: "outerwear",
@@ -208,6 +292,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-006",
+    brand: "vynm",
+    range: "rebel",
+    series: "SKIN",
+    method: "Embroidery",
+    img: null,
     handle: "wraith-balaclava",
     name: "WRAITH BALACLAVA",
     category: "headwear",
@@ -221,6 +310,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-007",
+    brand: "vypr",
+    range: "rebel",
+    series: "SCRAWL",
+    method: "Embroidery",
+    img: null,
     handle: "lost-frequency-cap",
     name: "LOST FREQUENCY CAP",
     category: "headwear",
@@ -234,6 +328,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-008",
+    brand: "vynm",
+    range: "molt",
+    series: "NOCTURNE",
+    method: "Embroidery",
+    img: null,
     handle: "phantom-beanie",
     name: "PHANTOM BEANIE",
     category: "headwear",
@@ -247,6 +346,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-009",
+    brand: "vypr",
+    range: "molt",
+    series: "MURAL",
+    method: "AOP",
+    img: null,
     handle: "carrier-crossbody",
     name: "CARRIER CROSSBODY",
     category: "accessories",
@@ -260,6 +364,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-010",
+    brand: "vynm",
+    range: "rebel",
+    series: "HEX",
+    method: "Embroidery",
+    img: null,
     handle: "hex-patch-set",
     name: "HEX PATCH SET",
     category: "accessories",
@@ -273,6 +382,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-011",
+    brand: "vynm",
+    range: "apex",
+    series: "MURAL",
+    method: "AOP",
+    img: null,
     handle: "deadzone-case",
     name: "DEADZONE PHONE CASE",
     category: "accessories",
@@ -286,6 +400,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "vx-012",
+    brand: "vynm",
+    range: "apex",
+    series: "NOCTURNE",
+    method: "AOP",
+    img: null,
     handle: "severance-scarf",
     name: "SEVERANCE SCARF",
     category: "accessories",
@@ -308,6 +427,11 @@ export function byCategory(category: Category | "all"): Product[] {
   return PRODUCTS.filter((p) => p.category === category);
 }
 
-export function featured(count = 4): Product[] {
-  return PRODUCTS.filter((p) => !p.soldOut).slice(0, count);
+export function byBrand(brand: Brand): Product[] {
+  return PRODUCTS.filter((p) => p.brand === brand);
+}
+
+export function featured(count = 4, brand?: Brand): Product[] {
+  const pool = brand ? byBrand(brand) : PRODUCTS;
+  return pool.filter((p) => !p.soldOut).slice(0, count);
 }

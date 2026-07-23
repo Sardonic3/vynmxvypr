@@ -17,7 +17,7 @@ export function Marquee({
             className="mx-6 font-mono text-[11px] tracking-brand text-fog"
           >
             {item}
-            <span className="ml-12 text-ultra">✕</span>
+            <span className="ml-12 text-accent">✕</span>
           </span>
         ))}
       </div>

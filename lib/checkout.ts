@@ -3,10 +3,13 @@ import type { EnrichedLine } from "./cart";
 /**
  * Checkout seam.
  *
- * Right now this simulates a successful order so the storefront is fully
- * clickable without a payment backend. When you're ready to take real money,
- * replace the body of `startCheckout` with a Stripe Checkout Session call or a
- * Shopify cart handoff — the UI calling this function does not change.
+ * WIRE POINT (per the handoff brief): this simulates a successful order so
+ * the storefront is fully clickable without a payment backend. Gateway is
+ * leaning Razorpay (custom site + manual/CSV order export to the printer) but
+ * is formally UNDECIDED — when it lands, replace the body of `startCheckout`
+ * with the Razorpay order/checkout call (or Stripe/Shopify equivalent); the
+ * UI calling this function does not change. Order export for the daily
+ * printer handoff hangs off the same seam.
  *
  * Example (Stripe, later):
  *   const res = await fetch("/api/checkout", { method: "POST", body: ... });

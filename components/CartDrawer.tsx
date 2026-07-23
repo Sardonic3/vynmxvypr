@@ -35,7 +35,7 @@ export function CartDrawer() {
               </span>
               <button
                 onClick={() => setOpen(false)}
-                className="font-mono text-xs tracking-widest text-fog transition-colors hover:text-ultra"
+                className="font-mono text-xs tracking-widest text-fog transition-colors hover:text-accent"
               >
                 CLOSE ✕
               </button>
@@ -52,7 +52,7 @@ export function CartDrawer() {
                 <Link
                   href="/shop"
                   onClick={() => setOpen(false)}
-                  className="mt-2 border border-smoke px-4 py-2 font-mono text-[11px] tracking-widest text-bone transition-colors hover:border-ultra hover:text-ultra"
+                  className="mt-2 border border-smoke px-4 py-2 font-mono text-[11px] tracking-widest text-bone transition-colors hover:border-accent hover:text-accent"
                 >
                   ENTER SHOP ▸
                 </Link>
@@ -103,7 +103,7 @@ export function CartDrawer() {
                           <div className="flex items-center border border-smoke/50">
                             <button
                               onClick={() => setQty(l.id, l.qty - 1)}
-                              className="px-2 py-1 font-mono text-xs text-fog transition-colors hover:text-ultra"
+                              className="px-2 py-1 font-mono text-xs text-fog transition-colors hover:text-accent"
                               aria-label="Decrease quantity"
                             >
                               −
@@ -113,7 +113,7 @@ export function CartDrawer() {
                             </span>
                             <button
                               onClick={() => setQty(l.id, l.qty + 1)}
-                              className="px-2 py-1 font-mono text-xs text-fog transition-colors hover:text-ultra"
+                              className="px-2 py-1 font-mono text-xs text-fog transition-colors hover:text-accent"
                               aria-label="Increase quantity"
                             >
                               +
@@ -139,7 +139,7 @@ export function CartDrawer() {
                 <Link
                   href="/cart"
                   onClick={() => setOpen(false)}
-                  className="block bg-ultra px-4 py-3 text-center font-mono text-xs font-semibold tracking-widest text-pitch transition-colors hover:bg-acid"
+                  className="block bg-accent px-4 py-3 text-center font-mono text-xs font-semibold tracking-widest text-pitch transition-colors hover:bg-acid"
                 >
                   CHECKOUT ▸
                 </Link>

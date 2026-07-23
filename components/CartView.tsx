@@ -56,7 +56,7 @@ export function CartView() {
         </p>
         <Link
           href="/shop"
-          className="mt-8 inline-block border border-smoke px-8 py-4 font-mono text-xs tracking-widest text-bone transition-colors hover:border-ultra hover:text-ultra"
+          className="mt-8 inline-block border border-smoke px-8 py-4 font-mono text-xs tracking-widest text-bone transition-colors hover:border-accent hover:text-accent"
         >
           KEEP LISTENING ▸
         </Link>
@@ -75,7 +75,7 @@ export function CartView() {
         </p>
         <Link
           href="/shop"
-          className="mt-8 inline-block bg-bone px-8 py-4 font-mono text-xs font-semibold tracking-widest text-pitch transition-colors hover:bg-ultra"
+          className="mt-8 inline-block bg-bone px-8 py-4 font-mono text-xs font-semibold tracking-widest text-pitch transition-colors hover:bg-accent"
         >
           ENTER SHOP ▸
         </Link>
@@ -134,7 +134,7 @@ export function CartView() {
                     ) : (
                       <Link
                         href={`/shop/${l.product!.handle}`}
-                        className="font-mono text-xs tracking-widest text-bone transition-colors hover:text-ultra"
+                        className="font-mono text-xs tracking-widest text-bone transition-colors hover:text-accent"
                       >
                         {l.name}
                       </Link>
@@ -151,7 +151,7 @@ export function CartView() {
                   <div className="flex items-center border border-smoke/50">
                     <button
                       onClick={() => setQty(l.id, l.qty - 1)}
-                      className="px-3 py-1 font-mono text-xs text-fog transition-colors hover:text-ultra"
+                      className="px-3 py-1 font-mono text-xs text-fog transition-colors hover:text-accent"
                       aria-label="Decrease quantity"
                     >
                       −
@@ -161,7 +161,7 @@ export function CartView() {
                     </span>
                     <button
                       onClick={() => setQty(l.id, l.qty + 1)}
-                      className="px-3 py-1 font-mono text-xs text-fog transition-colors hover:text-ultra"
+                      className="px-3 py-1 font-mono text-xs text-fog transition-colors hover:text-accent"
                       aria-label="Increase quantity"
                     >
                       +
@@ -204,7 +204,7 @@ export function CartView() {
             )}
             <div className="flex justify-between border-t border-smoke/30 pt-3 text-sm">
               <dt className="text-bone">TOTAL</dt>
-              <dd className="text-ultra">{format(total)}</dd>
+              <dd className="text-accent">{format(total)}</dd>
             </div>
           </dl>
 
@@ -214,7 +214,7 @@ export function CartView() {
             className={`mt-6 w-full px-6 py-4 font-mono text-xs font-semibold tracking-widest transition-all ${
               processing
                 ? "cursor-wait bg-smoke text-fog"
-                : "bg-ultra text-pitch hover:bg-acid"
+                : "bg-accent text-pitch hover:bg-acid"
             }`}
           >
             {processing ? "TRANSMITTING…" : "CHECKOUT ▸"}
